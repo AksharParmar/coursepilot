@@ -1,0 +1,167 @@
+/* Reset and Base Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Calendar Header Styling */
+.calendar-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background-color: #002D62;
+    color: #FFD700;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    width: 100%;
+    max-width: 600px;
+}
+
+.dragon-logo {
+    width: 60px;
+    height: auto;
+}
+
+.calendar-title {
+    font-size: 1.5rem;
+}
+
+/* Calendar Body Styling */
+/* Calendar Styling - Modern Glassy Look */
+.calendar {
+    width: 90%;
+    max-width: 900px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    margin: 20px auto;
+    padding: 20px;
+    color: #ffffff;
+}
+
+.month-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(0, 45, 98, 0.8);
+    padding: 20px;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #FFD700;
+    border-radius: 15px;
+}
+
+.weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    margin: 20px 0 10px;
+    font-weight: bold;
+    color: #002D62;
+}
+
+.weekdays div {
+    background-color: rgba(255, 215, 0, 0.9);
+    color: #002D62;
+    padding: 10px 0;
+    border-radius: 10px;
+    font-size: 1.1rem;
+}
+
+.days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    font-size: 1.2rem;
+}
+
+.days div {
+    padding: 20px 10px 10px 10px;
+    background-color: rgba(255, 255, 255, 0.25);
+    border-radius: 15px;
+    color: #000000;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    min-height: 80px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.day-number {
+    font-weight: bold;
+    font-size: 1rem;
+    margin-bottom: 5px;
+    color: #FFD700;
+}
+
+.days div:hover {
+    background-color: rgba(255, 215, 0, 0.8);
+    color: #002D62;
+    cursor: pointer;
+    transform: scale(1.05);
+}
+
+/* Placeholder for tasks from to-do list (future integration) */
+.days div .task {
+    position: absolute;
+    bottom: 5px;
+    left: 5px;
+    right: 5px;
+    background-color: rgba(0, 45, 98, 0.8);
+    color: #FFD700;
+    font-size: 0.75rem;
+    padding: 3px 6px;
+    border-radius: 5px;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Navigation Buttons */
+/* Adjust nav button styling for consistency */
+.nav-btn {
+    background-color: #FFD700;
+    color: #002D62;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.nav-btn:hover {
+    background-color: #ffc107;
+    transform: scale(1.05);
+}
+
+ /* Inline calendar task style */
+.task {
+    font-size: 0.75rem;
+    margin-top: 5px;
+    padding: 2px 4px;
+    border-radius: 4px;
+    background-color: #002D62;
+    color: #FFD700;
+    text-align: left;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}

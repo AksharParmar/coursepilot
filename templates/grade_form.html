@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade Entry</title>
+    <!-- Bootstrap CSS (for modal styling) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+    <div class="container mt-4">
+        <h1>Enter Your Class and Grade</h1>
+        <form id="gradeForm" method="POST">
+            <label for="class">Class Name:</label><br>
+            <input type="text" id="class" name="class_name" required class="form-control"><br><br>
+            
+            <label for="grade">Grade:</label><br>
+            <input type="number" id="grade" name="grade" min="0" max="100" required class="form-control"><br><br>
+            
+            <input type="submit" value="Submit" class="btn btn-primary">
+        </form>
+        
+        <!-- List of current classes and grades -->
+        <h2 class="mt-4">Current Classes and Grades</h2>
+        <ul id="classList" class="list-group">
+            <!-- Dynamically populated list of classes and grades will go here -->
+        </ul>
+    </div>
+
+    <!-- Modal for success message -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="successModalLabel">Success!</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    Your grade has been successfully updated!
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript to handle form submission, show modal, and update class list -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Fetch and display current class list when page loads
+            fetchClasses();
+
+            // Handle form submission
+            document.getElementById("gradeForm").addEventListener("submit", function(event) {
+                event.preventDefault(); // Prevent page reload
+
+                const className = document.getElementById("class").value;
+                const grade = document.getElementById("grade").value;
+
+                // Send data to Flask backend (POST request)
+                fetch('/submit_grade', {
+                    method: 'POST',
+                    body: new URLSearchParams({
+                        'class_name': className,
+                        'grade': grade
+                    }),
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.response) {
+                        // If grade updated successfully, show modal
+                        const modal = new bootstrap.Modal(document.getElementById('successModal'));
+                        modal.show();
+
+                        // Update the class list after submission
+                        fetchClasses();
+                    }
+                })
+                .catch(error => console.error('Error:', error));
+            });
+        });
+
+        // Function to fetch and display current class list
+        function fetchClasses() {
+            fetch('/get_classes')
+                .then(response => response.json())
+                .then(data => {
+                    const classListElement = document.getElementById("classList");
+                    classListElement.innerHTML = ""; // Clear the list before updating
+
+                    // Add each class and grade to the list
+                    data.classes.forEach(item => {
+                        const li = document.createElement("li");
+                        li.classList.add("list-group-item");
+                        li.textContent = `${item.class_name}: ${item.grade}`;
+                        classListElement.appendChild(li);
+                    });
+                })
+                .catch(error => console.error('Error fetching classes:', error));
+        }
+    </script>
+</body>
+</html>

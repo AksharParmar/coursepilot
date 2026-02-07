@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta namevfrffr="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Dashboard | CoursePilot</title>
+
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="{{ url_for('static', filename='chatbot.js') }}"></script>
+</head>
+<body>
+  <!-- Main dashboard content -->
+  <div class="top-bar">
+    <img class="logo" src="/static/static-images/logo.png" alt="CoursePilot Logo" style="height: 40px;">
+    <header class="header">
+      <div class="user-info">
+        <div class="avatar-container" title="Click to upload profile picture">
+          <label for="upload-avatar">
+            <img id="profile-avatar" src="/static/static-images/default.png" alt="Avatar" class="avatar-img">
+            <input type="file" id="upload-avatar" accept="image/*" hidden>
+          </label>
+        </div>
+        <div class="user-text">
+          <h1>John Smith</h1>
+          <p>Drexel University</p>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <div class="container">
+    {% include 'sidebar.html' %}
+    <main class="main-content">
+      <div class="card-grid">
+        <a href="/grade_form" class="card-link">
+          <div class="card">
+            <div class="card-icon">📊</div>
+            <h3>Grades</h3>
+          </div>
+        </a>
+        <a href="/calendar" class="card-link">
+          <div class="card">
+            <div class="card-icon">🗓️</div>
+            <h3>Calendar</h3>
+          </div>
+        </a>
+        <a href="/gpa" class="card-link">
+          <div class="card">
+            <div class="card-icon">🎯</div>
+            <h3>GPA Calculator</h3>
+          </div>
+        </a>
+        <a href="/todo" class="card-link">
+          <div class="card">
+            <div class="card-icon">✅</div>
+            <h3>To-do</h3>
+          </div>
+        </a>
+      </div>
+    </main>
+
+    <!-- Tasks Section -->
+    <aside class="tasks-section">
+      <h3>Tasks</h3>
+      <div class="task-input-container">
+        <textarea id="task-input" placeholder="Type a new task..."></textarea>
+        <button id="add-task-btn">Add Task</button>
+      </div>
+      <ul id="task-list"></ul>
+    </aside>
+  </div>
+
+  <!-- Chatbot Widget -->
+  <div id="chatbot-widget">
+    <button id="chatbot-toggle" aria-label="Open Chatbot">💬</button>
+    <div id="chat-window" class="hidden">
+      <div id="chat-header">CoursePilot Assistant
+      </div>
+      <div id="chat-messages"></div>
+      <form id="chat-form">
+        <input type="text" id="chat-input" placeholder="Type your message..." autocomplete="off" />
+        <button type="submit" aria-label="Send Message">➤</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
