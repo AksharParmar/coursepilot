@@ -8,17 +8,21 @@
 </p>
 
 <p align="center">
-  <a href="https://coursepilot-app.vercel.app"><b>Open the live demo</b></a> ·
+  <a href="https://coursepilot-main.vercel.app"><b>Open the live demo</b></a> ·
   <a href="#run-it-locally">Run it locally</a> ·
   <a href="#features">Features</a> ·
   <a href="#how-grades-are-calculated">Grade math</a>
 </p>
 
-![CoursePilot dashboard](docs/screenshots/dashboard.png)
+<p align="center">
+  <a href="https://coursepilot-main.vercel.app"><img src="docs/screenshots/demo.gif" alt="CoursePilot in use: the dashboard, ticking off a task, asking the assistant what's due and which course needs attention, a course gradebook, the calendar in month and week view, and a GPA what-if" width="100%"></a>
+</p>
+
+<p align="center"><b><a href="https://coursepilot-main.vercel.app">Try the live demo</a></b>. It opens straight into the app with a sample term, no sign-in needed</p>
 
 ## Try it
 
-- **Live demo, no account:** [coursepilot-app.vercel.app](https://coursepilot-app.vercel.app) is a static build of the app with a sample term (mirrored on [GitHub Pages](https://aksharparmar.github.io/coursepilot/)). Tasks can be added, edited, completed and deleted, and they're saved in your browser. The assistant answers questions about the sample term. Saving courses and grades needs the Flask server.
+- **Live demo, no account:** [coursepilot-main.vercel.app](https://coursepilot-main.vercel.app) is a static build of the app with a sample term (mirrored on [GitHub Pages](https://aksharparmar.github.io/coursepilot/)). Tasks can be added, edited, completed and deleted, and they're saved in your browser. The assistant answers questions about the sample term. Saving courses and grades needs the Flask server.
 - **Full app:** run it locally (about a minute, see below) and open `/demo`. Every visitor to `/demo` gets their own private copy of the sample term with everything working.
 
 ## At a glance
@@ -36,6 +40,8 @@
 ## Features
 
 ### Dashboard
+![Dashboard](docs/screenshots/dashboard.png)
+
 The home screen for the term, laid out like a paper planner:
 
 - **Term header:** the term name and today's date, with four figures beside them: estimated GPA, open tasks, due this week, and overdue (red when anything is late). The figures update as you tick tasks off
@@ -168,7 +174,7 @@ The tests cover the grade and GPA math, sign-up and onboarding, CSRF protection,
   ```js
   // next.config.mjs
   async redirects() {
-    return [{ source: "/coursepilot", destination: "https://coursepilot-app.vercel.app", permanent: false }];
+    return [{ source: "/coursepilot", destination: "https://coursepilot-main.vercel.app", permanent: false }];
   }
   ```
 
