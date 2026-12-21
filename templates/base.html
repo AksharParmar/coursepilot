@@ -1,0 +1,96 @@
+{% extends "layout.html" %}
+{% from "_macros.html" import icon, avatar with context %}
+
+{% set nav_plan = [
+  ("dashboard", "Dashboard", "layout-dashboard"),
+  ("tasks", "Tasks", "list-checks"),
+  ("calendar", "Calendar", "calendar-days"),
+] %}
+{% set nav_grades = [
+  ("courses", "Courses", "book-open"),
+  ("gpa", "GPA calculator", "calculator"),
+] %}
+{% set open_count = g.user.tasks|rejectattr("is_done")|list|length %}
+
+{% macro nav_link(endpoint, label, icon_name) -%}
+<a href="{{ url_for(endpoint) }}" {% if request.endpoint == endpoint or (endpoint == 'courses' and request.endpoint == 'course_detail') %}aria-current="page"{% endif %}>
+  {{ icon(icon_name) }}{{ label }}
+  {% if endpoint == "tasks" and open_count %}<span class="count">{{ open_count }}</span>{% endif %}
+  {% if endpoint == "courses" and g.user.courses %}<span class="count">{{ g.user.courses|length }}</span>{% endif %}
+</a>
+{%- endmacro %}
+
+{% block body %}
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}"><img src="{{ url_for('static', filename='img/mark.svg') }}" alt=""><span class="wordmark">Course<span>Pilot</span></span></a>
+
+    <div class="nav-label">Plan</div>
+    <nav class="nav">{% for e, l, i in nav_plan %}{{ nav_link(e, l, i) }}{% endfor %}</nav>
+
+    <div class="nav-label">Grades</div>
+    <nav class="nav">{% for e, l, i in nav_grades %}{{ nav_link(e, l, i) }}{% endfor %}</nav>
+
+    <div class="nav-label">Help</div>
+    <nav class="nav">
+      <a href="#" data-open-assistant>{{ icon("message-circle") }}Assistant<span class="count"><span class="kbd">/</span></span></a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <a class="me" href="{{ url_for('profile') }}" {% if request.endpoint == 'profile' %}aria-current="page"{% endif %}>
+        {{ avatar(g.user) }}
+        <span class="me-text">
+          <span class="me-name">{{ g.user.name or g.user.email }}</span>
+          <span class="me-sub">{{ g.user.school or g.user.email }}</span>
+        </span>
+        {{ icon("settings") }}
+      </a>
+      <form method="post" action="{{ url_for('logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-ghost btn-block" style="justify-content:flex-start;margin-top:4px;padding:0 10px">{{ icon("log-out") }}Sign out</button>
+      </form>
+    </div>
+  </aside>
+
+  <div class="main">
+    {% if g.user.is_demo %}
+    <div class="demo-bar" id="demo-bar"><span>Demo account with sample data<span class="hide-sm">. Changes are kept for 24 hours</span></span><a href="{{ url_for('signup') }}">Create your own account</a></div>
+    {% endif %}
+    <header class="topbar">
+      <button class="btn btn-ghost icon-btn menu-btn" data-toggle-sidebar aria-label="Open menu">{{ icon("menu", "icon-18") }}</button>
+      <div class="crumb">{% block crumb %}{{ g.user.term or "This term" }} / <strong>{{ self.title() }}</strong>{% endblock %}</div>
+      <div class="topbar-actions">
+        <button class="btn btn-secondary btn-sm" data-open-assistant>{{ icon("message-circle") }}<span class="hide-sm">Ask the assistant</span></button>
+      </div>
+    </header>
+
+    <main class="content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+
+<aside class="drawer" id="assistant" aria-label="CoursePilot Assistant" data-on="{{ 'true' if assistant_on else 'false' }}">
+  <div class="drawer-head">
+    <h2>Assistant</h2>
+    <span class="status {{ '' if assistant_on else 'off' }}">{{ "Knows your courses and tasks" if assistant_on else "Offline" }}</span>
+    <button class="btn btn-ghost icon-btn" data-close-assistant aria-label="Close assistant">{{ icon("x", "icon-18") }}</button>
+  </div>
+  <div class="chat-log" id="chat-log">
+    <div class="suggestions" id="suggestions">
+      {% if assistant_on %}
+      <p>Ask about your term. The assistant sees your courses, grades and open tasks.</p>
+      <button type="button">What's due this week?</button>
+      <button type="button">Which course needs the most attention?</button>
+      <button type="button">Make me a study plan for tomorrow</button>
+      {% else %}
+      <p>The assistant needs a Gemini API key. Add <span class="mono">GOOGLE_API_KEY</span> to <span class="mono">.env</span> and restart the app.</p>
+      {% endif %}
+    </div>
+  </div>
+  <form class="chat-form" id="chat-form">
+    <input class="input" id="chat-input" placeholder="Ask about your courses" autocomplete="off" {{ 'disabled' if not assistant_on }}>
+    <button class="btn btn-primary" aria-label="Send" {{ 'disabled' if not assistant_on }}>{{ icon("arrow-up") }}</button>
+  </form>
+</aside>
+{% endblock %}

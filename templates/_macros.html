@@ -1,0 +1,30 @@
+{% macro icon(name, cls="") -%}
+<i data-lucide="{{ name }}" class="{{ cls }}" aria-hidden="true"></i>
+{%- endmacro %}
+
+{% macro avatar(user, cls="") -%}
+{% if user.avatar %}<img class="avatar {{ cls }}" src="{{ url_for('avatar', filename=user.avatar) }}" alt="">
+{% else %}<span class="avatar {{ cls }}" aria-hidden="true">{{ user.initials }}</span>{% endif %}
+{%- endmacro %}
+
+{% macro grade(course, cls="") -%}
+{% if course.letter %}<span class="grade {{ cls }} {{ 'on-track' if course.percent >= course.target }}"
+  title="{{ '%.1f'|format(course.percent) }}% · target {{ '%g'|format(course.target) }}%">{{ course.letter }}</span>
+{% else %}<span class="grade none {{ cls }}" title="No grades yet">—</span>{% endif %}
+{%- endmacro %}
+
+{# A bar from 50% to 100%, so the band where grades live gets the width. The tick is the target. #}
+{% macro meter(course) -%}
+{% set lo = 50 %}
+{% set p = course.percent if course.percent is not none else lo %}
+{% set fill = [[(p - lo) / (100 - lo) * 100, 0]|max, 100]|min %}
+{% set tick = [[(course.target - lo) / (100 - lo) * 100, 0]|max, 100]|min %}
+<div class="meter" role="img" aria-label="{{ course.code }} at {{ course.percent|pct }}, target {{ '%g'|format(course.target) }}%">
+  <div class="meter-track"><div class="meter-fill {{ 'on-track' if course.percent is not none and course.percent >= course.target }}" style="width: {{ fill }}%"></div></div>
+  <div class="meter-target" style="left: {{ tick }}%"></div>
+</div>
+{%- endmacro %}
+
+{% macro due_class(task) -%}
+{%- if task.is_overdue -%}late{%- elif task.due_date and (task.due_date - today).days <= 2 and not task.is_done -%}soon{%- endif -%}
+{%- endmacro %}

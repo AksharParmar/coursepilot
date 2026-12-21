@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, grade, meter, due_class with context %}
+{% block title %}{{ course.code }}{% endblock %}
+{% block crumb %}<a href="{{ url_for('courses') }}">Courses</a> / <strong>{{ course.code }}</strong>{% endblock %}
+
+{% block content %}
+{% set c = course %}
+{% set needed = c.needed_for_target() %}
+{% set remaining = 100 - c.weight_used if c.weighted else none %}
+<div class="page-head">
+  <div>
+    <h1>{{ c.name }}</h1>
+    <p class="mono">{{ c.code }}{% if c.instructor %} · {{ c.instructor }}{% endif %}</p>
+  </div>
+  <div class="actions">
+    <button class="btn btn-secondary" data-open-modal="edit-course">{{ icon("pencil") }}Edit course</button>
+  </div>
+</div>
+
+<div class="course-hero">
+  <section class="card standing-big">
+    <div class="label">Current grade</div>
+    <div class="figure" style="margin-top:12px">
+      <span class="num">{{ c.percent|pct }}</span>
+      {{ grade(c, "lg") }}
+    </div>
+    {{ meter(c) }}
+    <div class="scale" aria-hidden="true">
+      {% for p, l in [(60, "D"), (70, "C-"), (80, "B-"), (90, "A-"), (100, "")] %}
+      <span style="left: {{ (p - 50) * 2 }}%">{{ p }}{% if l %} {{ l }}{% endif %}</span>
+      {% endfor %}
+    </div>
+
+    {% if c.percent is none %}
+    <div class="callout">Add your first graded item below to see where you stand</div>
+    {% elif not c.weighted %}
+    <div class="callout">Graded by points: {{ "%g"|format(c.assessments|sum(attribute="score")) }} of {{ "%g"|format(c.assessments|sum(attribute="max_score")) }}. Give every item a weight from the syllabus to see what you need on the rest of the term</div>
+    {% elif needed is none %}
+    <div class="callout {{ 'good' if c.percent >= c.target else 'warn' }}">All {{ "%g"|format(c.weight_used) }}% of the grade is in. You finished at <strong>{{ c.percent|pct }}</strong></div>
+    {% elif needed <= 0 %}
+    <div class="callout good">You've locked in your {{ "%g"|format(c.target) }}% target, even with zeros on the remaining {{ "%g"|format(remaining) }}%</div>
+    {% elif needed > 100 %}
+    <div class="callout warn">Reaching {{ "%g"|format(c.target) }}% would take <strong>{{ "%.1f"|format(needed) }}%</strong> on the remaining {{ "%g"|format(remaining) }}%. Consider adjusting the target or asking about extra credit</div>
+    {% else %}
+    <div class="callout">To finish at {{ "%g"|format(c.target) }}%, average <strong>{{ "%.1f"|format(needed) }}%</strong> on the remaining {{ "%g"|format(remaining) }}% of the grade</div>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Details</h2></div>
+    <dl class="kv">
+      <dt>Credits</dt><dd class="mono">{{ "%g"|format(c.credits) }}</dd>
+      <dt>Target</dt><dd class="mono">{{ "%g"|format(c.target) }}%</dd>
+      <dt>Grade points</dt><dd class="mono">{{ "%.2f"|format(grade_points[c.letter]) if c.letter else "—" }}</dd>
+      <dt>Weight graded</dt><dd class="mono">{{ ("%g"|format(c.weight_used)) ~ "%" if c.weighted else "By points" }}</dd>
+      <dt>Open tasks</dt><dd class="mono">{{ c.tasks|rejectattr("is_done")|list|length }}</dd>
+    </dl>
+  </section>
+</div>
+
+<section class="card" style="margin-bottom:16px">
+  <div class="card-head">
+    <div><h2>Graded items</h2><div class="sub">Weight is the percent of the final grade from your syllabus. Leave it empty to grade by points</div></div>
+  </div>
+  <div style="overflow-x:auto">
+  <table class="table">
+    <thead><tr><th>Item</th><th class="hide-sm">Category</th><th class="r">Score</th><th class="r">Percent</th><th class="r">Weight</th><th></th></tr></thead>
+    <tbody>
+      {% for a in c.assessments %}
+      <tr>
+        <td>{{ a.name }}</td>
+        <td class="hide-sm secondary">{{ a.category or "—" }}</td>
+        <td class="r num">{{ "%g"|format(a.score) }} / {{ "%g"|format(a.max_score) }}</td>
+        <td class="r num">{{ "%.1f"|format(a.percent) }}%</td>
+        <td class="r num">{{ ("%g"|format(a.weight)) ~ "%" if a.weight else "—" }}</td>
+        <td class="r" style="width:56px">
+          <form method="post" action="{{ url_for('assessment_delete', assessment_id=a.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="btn btn-ghost icon-btn" aria-label="Delete {{ a.name }}">{{ icon("trash-2") }}</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="6" class="empty-sm">No graded items yet</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <form class="quick-add" method="post" action="{{ url_for('assessment_add', course_id=c.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input class="input" name="name" placeholder="Item name, like Midterm" required maxlength="120" aria-label="Item name">
+    <input class="input hide-sm" name="category" placeholder="Category" maxlength="60" style="flex:0 0 140px" aria-label="Category">
+    <input class="input" name="score" type="number" step="any" min="0" placeholder="Score" required style="flex:0 0 96px" aria-label="Score">
+    <input class="input" name="max_score" type="number" step="any" min="0.01" placeholder="Out of" value="100" required style="flex:0 0 96px" aria-label="Points possible">
+    <input class="input" name="weight" type="number" step="any" min="0" max="100" placeholder="Weight %" style="flex:0 0 104px" aria-label="Weight percent">
+    <button class="btn btn-secondary">Add</button>
+  </form>
+</section>
+
+<section class="card">
+  <div class="card-head"><h2>Tasks for {{ c.code }}</h2><a class="link" href="{{ url_for('tasks') }}">All tasks</a></div>
+  <ul class="rows">
+    {% for t in c.tasks|sort(attribute="is_done") %}
+    <li class="row {{ 'is-done' if t.is_done }}">
+      <div class="row-main">
+        <div class="row-title">{{ t.title }}</div>
+        <div class="row-sub"><span class="prio {{ t.priority }}">{{ t.priority|capitalize }}</span>{% if t.is_done %}<span>Done</span>{% endif %}</div>
+      </div>
+      <span class="due {{ due_class(t) }}" {% if t.due_date %}data-due="{{ t.due_date.isoformat() }}"{% endif %}>{{ t.due_date|relative_due }}</span>
+    </li>
+    {% else %}
+    <li class="empty-sm">No tasks linked to this course</li>
+    {% endfor %}
+  </ul>
+</section>
+
+<div class="modal" id="edit-course" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="edit-course-title">
+    <h2 id="edit-course-title">Edit {{ c.code }}</h2>
+    <form method="post" action="{{ url_for('course_detail', course_id=c.id) }}">
+      {% include "_course_form.html" %}
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
+        <button class="btn btn-primary">Save changes</button>
+      </div>
+    </form>
+    <form method="post" action="{{ url_for('course_delete', course_id=c.id) }}" data-confirm="Delete {{ c.code }} and all of its grades? Linked tasks are kept"
+          style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line)">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn-danger btn-sm">{{ icon("trash-2") }}Delete course</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

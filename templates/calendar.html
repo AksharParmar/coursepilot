@@ -1,46 +1,36 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interactive Calendar</title>
-    <link rel="stylesheet" href="../static/calstyles.css">
-</head>
-<body>
-    <header class="calendar-header">
-        <img src="../static/static-images/drexel-dragon.png" alt="Drexel Dragon Logo" class="dragon-logo">
-        <h1 class="calendar-title">Drexel University Calendar</h1>
-    </header>
-    <main class="calendar">
-        <!-- Calendar Controls -->
-        <div class="calendar-controls">
-            <button onclick="switchView('month')">Month</button>
-            <button onclick="switchView('week')">Week</button>
-            <button onclick="switchView('day')">Day</button>
-        </div>
-        <div id="month-view" class="month">
-            <!-- Month Navigation -->
-            <div class="month-header">
-                <button class="nav-btn" id="prev-month" onclick="previousMonth()">&#9664; Previous</button>
-                <h2 id="current-month"></h2>
-                <button class="nav-btn" id="next-month" onclick="nextMonth()">Next &#9654;</button>
-            </div>
-            <!-- Weekdays -->
-            <div class="weekdays">
-                <div>Sun</div>
-                <div>Mon</div>
-                <div>Tue</div>
-                <div>Wed</div>
-                <div>Thu</div>
-                <div>Fri</div>
-                <div>Sat</div>
-            </div>
-            <!-- Days -->
-            <div id="days" class="days">
-                <!-- Days will be dynamically populated -->
-            </div>
-        </div>
-    </main>
-    <script src="../static/script.js"></script>
-</body>
-</html>
+{% extends "base.html" %}
+{% from "_macros.html" import icon with context %}
+{% block title %}Calendar{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Calendar</h1>
+    <p>Every task with a due date. Click a day to add one</p>
+  </div>
+  <div class="actions"><button class="btn btn-primary" data-new-task>{{ icon("plus") }}New task</button></div>
+</div>
+
+<section class="card cal-card">
+  <div class="cal-toolbar">
+    <h2 id="cal-title"></h2>
+    <button class="btn btn-ghost icon-btn" id="prev" aria-label="Previous">{{ icon("chevron-left") }}</button>
+    <button class="btn btn-ghost icon-btn" id="next" aria-label="Next">{{ icon("chevron-right") }}</button>
+    <button class="btn btn-secondary btn-sm" id="today-btn">Today</button>
+    <div class="spacer"></div>
+    <div class="segmented" id="views" role="group" aria-label="View">
+      <button data-view="month" aria-pressed="true">Month</button>
+      <button data-view="week" aria-pressed="false">Week</button>
+    </div>
+  </div>
+  <div class="cal-head" id="cal-head"></div>
+  <div class="cal-body" id="cal-body"></div>
+</section>
+
+{% include "_task_modal.html" %}
+{% endblock %}
+
+{% block head %}
+<script>window.CAL_TASKS = {{ cal_tasks|safe }};</script>
+<script src="{{ url_for('static', filename='js/calendar.js') }}" defer></script>
+{% endblock %}

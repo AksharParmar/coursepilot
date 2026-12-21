@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+{% block body %}
+<div class="auth">
+  <div class="auth-form">
+    <a class="brand" href="{{ url_for('index') }}"><img src="{{ url_for('static', filename='img/mark.svg') }}" alt=""><span class="wordmark">Course<span>Pilot</span></span></a>
+    <div class="auth-inner">
+      {% block form %}{% endblock %}
+    </div>
+    <div class="auth-foot">Built at Drexel University</div>
+  </div>
+
+  {# A static preview of the real dashboard, with sample numbers #}
+  <div class="auth-side" aria-hidden="true">
+    <div class="side-inner">
+      <h2>Your grades, deadlines and GPA in one place</h2>
+      <p>Enter scores as they come back and see exactly where each course stands against the grade you're aiming for.</p>
+      <div class="preview">
+        <div class="card">
+          <div class="card-head"><h2>Course standing</h2><span class="sub">Fall 2026</span></div>
+          <ul class="standing">
+            {% for code, name, pct, letter, target, on in [
+              ("CS 171", "Computer Programming I", 88.4, "B+", 93, false),
+              ("CI 102", "Computing and Informatics Design II", 92.3, "A-", 90, true),
+              ("ENGL 102", "Composition and Rhetoric II", 91.1, "A-", 90, true),
+              ("MATH 122", "Calculus II", 79.8, "C+", 85, false)] %}
+            <li><a>
+              <div class="course"><div class="code">{{ code }}</div><div class="name">{{ name }}</div></div>
+              <div class="pct">{{ pct }}%</div>
+              <span class="grade {{ 'on-track' if on }}">{{ letter }}</span>
+              <div class="meter"><div class="meter-track"><div class="meter-fill {{ 'on-track' if on }}" style="width: {{ (pct - 50) * 2 }}%"></div></div><div class="meter-target" style="left: {{ (target - 50) * 2 }}%"></div></div>
+              <div class="meta">{{ "On target" if on else ("%.1f below target"|format(target - pct)) }}</div>
+            </a></li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="card">
+          <ul class="rows">
+            <li class="row"><span class="tick"></span><div class="row-main"><div class="row-title">Lab 6: Recursion</div><div class="row-sub"><span class="course-tag">CS 171</span><span class="prio high">High</span></div></div><span class="due soon">Tomorrow</span></li>
+            <li class="row"><span class="tick"></span><div class="row-main"><div class="row-title">Problem set 4</div><div class="row-sub"><span class="course-tag">MATH 122</span><span class="prio high">High</span></div></div><span class="due soon">Wednesday</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

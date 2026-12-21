@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+{% block title %}{{ error.code }}{% endblock %}
+{% block body %}
+<div style="min-height:100vh;display:grid;place-items:center;padding:16px">
+  <div class="card empty" style="max-width:420px">
+    <div class="mono muted">{{ error.code }}</div>
+    <h3 style="margin-top:8px">{{ "Page not found" if error.code == 404 else "Something went wrong" }}</h3>
+    <p>{{ error.description if error.code != 404 else "That page doesn't exist or isn't yours" }}</p>
+    <div class="actions"><a class="btn btn-primary" href="{{ url_for('index') }}">Back to CoursePilot</a></div>
+  </div>
+</div>
+{% endblock %}

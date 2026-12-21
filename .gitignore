@@ -1,2 +1,15 @@
+# Secrets and local data
 .env
+instance/
+
+# Python
+__pycache__/
+*.pyc
 venv/
+.venv/
+.pytest_cache/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store

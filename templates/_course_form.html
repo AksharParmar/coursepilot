@@ -1,0 +1,15 @@
+{# Shared fields for the New course and Edit course modals. Pass `c` for editing. #}
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="form-grid">
+  <label class="field"><span>Course code</span>
+    <input class="input" name="code" required maxlength="20" placeholder="CS 171" value="{{ c.code if c }}"></label>
+  <label class="field"><span>Credits</span>
+    <input class="input" name="credits" type="number" min="0" max="12" step="0.5" value="{{ '%g'|format(c.credits) if c else 3 }}"></label>
+  <label class="field full"><span>Course name</span>
+    <input class="input" name="name" required maxlength="120" placeholder="Computer Programming I" value="{{ c.name if c }}"></label>
+  <label class="field"><span>Instructor</span>
+    <input class="input" name="instructor" maxlength="120" placeholder="Optional" value="{{ c.instructor if c }}"></label>
+  <label class="field"><span>Target grade</span>
+    <input class="input" name="target" type="number" min="0" max="100" step="0.5" value="{{ '%g'|format(c.target) if c else 90 }}">
+    <span class="hint">Percent you're aiming for</span></label>
+</div>

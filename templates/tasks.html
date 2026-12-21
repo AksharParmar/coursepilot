@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon with context %}
+{% block title %}Tasks{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Tasks</h1>
+    <p>Assignments, exams and anything else with a due date</p>
+  </div>
+  <div class="actions"><button class="btn btn-primary" data-new-task>{{ icon("plus") }}New task</button></div>
+</div>
+
+<section class="card">
+  <div class="toolbar">
+    <div class="segmented" id="filters" role="group" aria-label="Filter tasks">
+      <button data-filter="open" aria-pressed="true">Open<span class="n"></span></button>
+      <button data-filter="week" aria-pressed="false">Next 7 days<span class="n"></span></button>
+      <button data-filter="overdue" aria-pressed="false">Overdue<span class="n"></span></button>
+      <button data-filter="done" aria-pressed="false">Done<span class="n"></span></button>
+      <button data-filter="all" aria-pressed="false">All<span class="n"></span></button>
+    </div>
+    <div class="spacer"></div>
+    <select class="select" id="course-filter" aria-label="Course">
+      <option value="">All courses</option>
+      {% for c in g.user.courses %}<option value="{{ c.id }}">{{ c.code }}</option>{% endfor %}
+    </select>
+    <select class="select" id="sort" aria-label="Sort">
+      <option value="due">Sort by due date</option>
+      <option value="priority">Sort by priority</option>
+      <option value="course">Sort by course</option>
+    </select>
+  </div>
+  <ul class="rows" id="task-list"></ul>
+  <form class="quick-add" id="quick-add">
+    <input class="input" name="title" placeholder="Add a task" required maxlength="200" aria-label="Task title">
+    <select class="select" name="course_id" style="flex:0 0 128px" aria-label="Course">
+      <option value="">No course</option>
+      {% for c in g.user.courses %}<option value="{{ c.id }}">{{ c.code }}</option>{% endfor %}
+    </select>
+    <select class="select" name="priority" style="flex:0 0 112px" aria-label="Priority">
+      <option value="high">High</option><option value="medium" selected>Medium</option><option value="low">Low</option>
+    </select>
+    <input class="input" type="date" name="due_date" aria-label="Due date">
+    <button class="btn btn-secondary">Add</button>
+  </form>
+</section>
+
+{% include "_task_modal.html" %}
+{% endblock %}
+
+{% block head %}
+<script>window.TASKS = {{ tasks_json|safe }};</script>
+<script src="{{ url_for('static', filename='js/tasks.js') }}" defer></script>
+{% endblock %}

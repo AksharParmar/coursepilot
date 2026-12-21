@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="00042489fec33810ebc8ca5ef5da64e8">
+  <title>ENGL 102 · CoursePilot</title>
+  <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/app.css">
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <script src="static/js/app.js" defer></script>
+  
+<script>window.DEMO_SEED = {"built": "2026-12-21", "tasks": [{"id": 1, "title": "Lab 6: Recursion", "notes": "", "due_date": "2026-12-22", "priority": "high", "is_done": false, "is_overdue": false, "course_id": 1, "course_code": "CS 171"}, {"id": 2, "title": "Problem set 4", "notes": "", "due_date": "2026-12-23", "priority": "high", "is_done": false, "is_overdue": false, "course_id": 2, "course_code": "MATH 122"}, {"id": 3, "title": "Read chapter 9 and annotate", "notes": "", "due_date": "2026-12-24", "priority": "medium", "is_done": false, "is_overdue": false, "course_id": 4, "course_code": "ENGL 102"}, {"id": 4, "title": "Prototype review with team", "notes": "", "due_date": "2026-12-25", "priority": "medium", "is_done": false, "is_overdue": false, "course_id": 3, "course_code": "CI 102"}, {"id": 5, "title": "Office hours: ask about series convergence", "notes": "", "due_date": "2026-12-26", "priority": "low", "is_done": false, "is_overdue": false, "course_id": 2, "course_code": "MATH 122"}, {"id": 6, "title": "Homework 5", "notes": "", "due_date": "2026-12-29", "priority": "medium", "is_done": false, "is_overdue": false, "course_id": 1, "course_code": "CS 171"}, {"id": 7, "title": "Argument essay draft", "notes": "", "due_date": "2026-12-31", "priority": "high", "is_done": false, "is_overdue": false, "course_id": 4, "course_code": "ENGL 102"}, {"id": 8, "title": "Quiz 4 prep", "notes": "", "due_date": "2027-01-02", "priority": "medium", "is_done": false, "is_overdue": false, "course_id": 2, "course_code": "MATH 122"}, {"id": 9, "title": "Book advising appointment", "notes": "", "due_date": "2026-12-27", "priority": "low", "is_done": false, "is_overdue": false, "course_id": null, "course_code": null}, {"id": 10, "title": "Usability test sessions", "notes": "", "due_date": "2026-12-20", "priority": "high", "is_done": false, "is_overdue": true, "course_id": 3, "course_code": "CI 102"}, {"id": 11, "title": "Lab 5: Lists", "notes": "", "due_date": "2026-12-18", "priority": "medium", "is_done": true, "is_overdue": false, "course_id": 1, "course_code": "CS 171"}, {"id": 12, "title": "Problem set 3", "notes": "", "due_date": "2026-12-16", "priority": "high", "is_done": true, "is_overdue": false, "course_id": 2, "course_code": "MATH 122"}], "courses": [{"id": 3, "code": "CI 102"}, {"id": 1, "code": "CS 171"}, {"id": 4, "code": "ENGL 102"}, {"id": 2, "code": "MATH 122"}]};</script>
+<script src="static/js/static-demo.js"></script>
+</head>
+<body>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="index.html"><img src="static/img/mark.svg" alt=""><span class="wordmark">Course<span>Pilot</span></span></a>
+
+    <div class="nav-label">Plan</div>
+    <nav class="nav"><a href="index.html" >
+  <i data-lucide="layout-dashboard" class="" aria-hidden="true"></i>Dashboard
+  
+  
+</a><a href="tasks.html" >
+  <i data-lucide="list-checks" class="" aria-hidden="true"></i>Tasks
+  <span class="count">10</span>
+  
+</a><a href="calendar.html" >
+  <i data-lucide="calendar-days" class="" aria-hidden="true"></i>Calendar
+  
+  
+</a></nav>
+
+    <div class="nav-label">Grades</div>
+    <nav class="nav"><a href="courses.html" aria-current="page">
+  <i data-lucide="book-open" class="" aria-hidden="true"></i>Courses
+  
+  <span class="count">4</span>
+</a><a href="gpa.html" >
+  <i data-lucide="calculator" class="" aria-hidden="true"></i>GPA calculator
+  
+  
+</a></nav>
+
+    <div class="nav-label">Help</div>
+    <nav class="nav">
+      <a href="#" data-open-assistant><i data-lucide="message-circle" class="" aria-hidden="true"></i>Assistant<span class="count"><span class="kbd">/</span></span></a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <a class="me" href="profile.html" >
+        <span class="avatar " aria-hidden="true">JL</span>
+        <span class="me-text">
+          <span class="me-name">Jordan Lee</span>
+          <span class="me-sub">Drexel University</span>
+        </span>
+        <i data-lucide="settings" class="" aria-hidden="true"></i>
+      </a>
+      <form method="post" action="/logout">
+        <input type="hidden" name="csrf_token" value="00042489fec33810ebc8ca5ef5da64e8">
+        <button class="btn btn-ghost btn-block" style="justify-content:flex-start;margin-top:4px;padding:0 10px"><i data-lucide="log-out" class="" aria-hidden="true"></i>Sign out</button>
+      </form>
+    </div>
+  </aside>
+
+  <div class="main">
+    
+    <div class="demo-bar" id="demo-bar"><span>Static demo with sample data<span class="hide-sm">. Tasks save in your browser, the assistant needs the full app</span></span><a href="https://github.com/AksharParmar/coursepilot-main">Get CoursePilot on GitHub</a></div>
+    
+    <header class="topbar">
+      <button class="btn btn-ghost icon-btn menu-btn" data-toggle-sidebar aria-label="Open menu"><i data-lucide="menu" class="icon-18" aria-hidden="true"></i></button>
+      <div class="crumb"><a href="courses.html">Courses</a> / <strong>ENGL 102</strong></div>
+      <div class="topbar-actions">
+        <button class="btn btn-secondary btn-sm" data-open-assistant><i data-lucide="message-circle" class="" aria-hidden="true"></i><span class="hide-sm">Ask the assistant</span></button>
+      </div>
+    </header>
+
+    <main class="content">
+      
+
+
+
+<div class="page-head">
+  <div>
+    <h1>Composition and Rhetoric II</h1>
+    <p class="mono">ENGL 102 · Dr. Morgan</p>
+  </div>
+  <div class="actions">
+    <button class="btn btn-secondary" data-open-modal="edit-course"><i data-lucide="pencil" class="" aria-hidden="true"></i>Edit course</button>
+  </div>
+</div>
+
+<div class="course-hero">
+  <section class="card standing-big">
+    <div class="label">Current grade</div>
+    <div class="figure" style="margin-top:12px">
+      <span class="num">90.9%</span>
+      <span class="grade lg on-track"
+  title="90.9% · target 90%">A-</span>
+
+    </div>
+    
+
+
+
+<div class="meter" role="img" aria-label="ENGL 102 at 90.9%, target 90%">
+  <div class="meter-track"><div class="meter-fill on-track" style="width: 81.7777777777778%"></div></div>
+  <div class="meter-target" style="left: 80.0%"></div>
+</div>
+    <div class="scale" aria-hidden="true">
+      
+      <span style="left: 20%">60 D</span>
+      
+      <span style="left: 40%">70 C-</span>
+      
+      <span style="left: 60%">80 B-</span>
+      
+      <span style="left: 80%">90 A-</span>
+      
+      <span style="left: 100%">100</span>
+      
+    </div>
+
+    
+    <div class="callout">To finish at 90%, average <strong>89.3%</strong> on the remaining 55% of the grade</div>
+    
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Details</h2></div>
+    <dl class="kv">
+      <dt>Credits</dt><dd class="mono">3</dd>
+      <dt>Target</dt><dd class="mono">90%</dd>
+      <dt>Grade points</dt><dd class="mono">3.67</dd>
+      <dt>Weight graded</dt><dd class="mono">45%</dd>
+      <dt>Open tasks</dt><dd class="mono">2</dd>
+    </dl>
+  </section>
+</div>
+
+<section class="card" style="margin-bottom:16px">
+  <div class="card-head">
+    <div><h2>Graded items</h2><div class="sub">Weight is the percent of the final grade from your syllabus. Leave it empty to grade by points</div></div>
+  </div>
+  <div style="overflow-x:auto">
+  <table class="table">
+    <thead><tr><th>Item</th><th class="hide-sm">Category</th><th class="r">Score</th><th class="r">Percent</th><th class="r">Weight</th><th></th></tr></thead>
+    <tbody>
+      
+      <tr>
+        <td>Rhetorical analysis</td>
+        <td class="hide-sm secondary">Essays</td>
+        <td class="r num">88 / 100</td>
+        <td class="r num">88.0%</td>
+        <td class="r num">20%</td>
+        <td class="r" style="width:56px">
+          <form method="post" action="/assessments/12/delete">
+            <input type="hidden" name="csrf_token" value="00042489fec33810ebc8ca5ef5da64e8">
+            <button class="btn btn-ghost icon-btn" aria-label="Delete Rhetorical analysis"><i data-lucide="trash-2" class="" aria-hidden="true"></i></button>
+          </form>
+        </td>
+      </tr>
+      
+      <tr>
+        <td>Annotated bibliography</td>
+        <td class="hide-sm secondary">Essays</td>
+        <td class="r num">92 / 100</td>
+        <td class="r num">92.0%</td>
+        <td class="r num">15%</td>
+        <td class="r" style="width:56px">
+          <form method="post" action="/assessments/13/delete">
+            <input type="hidden" name="csrf_token" value="00042489fec33810ebc8ca5ef5da64e8">
+            <button class="btn btn-ghost icon-btn" aria-label="Delete Annotated bibliography"><i data-lucide="trash-2" class="" aria-hidden="true"></i></button>
+          </form>
+        </td>
+      </tr>
+      
+      <tr>
+        <td>Participation</td>
+        <td class="hide-sm secondary">Participation</td>
+        <td class="r num">95 / 100</td>
+        <td class="r num">95.0%</td>
+        <td class="r num">10%</td>
+        <td class="r" style="width:56px">
+          <form method="post" action="/assessments/14/delete">
+            <input type="hidden" name="csrf_token" value="00042489fec33810ebc8ca5ef5da64e8">
+            <button class="btn btn-ghost icon-btn" aria-label="Delete Participation"><i data-lucide="trash-2" class="" aria-hidden="true"></i></button>
+          </form>
+        </td>
+      </tr>
+      
+    </tbody>
+  </table>
+  </div>
+  <form class="quick-add" method="post" action="/courses/4/assessments">
+    <input type="hidden" name="csrf_token" value="00042489fec33810ebc8ca5ef5da64e8">
+    <input class="input" name="name" placeholder="Item name, like Midterm" required maxlength="120" aria-label="Item name">
+    <input class="input hide-sm" name="category" placeholder="Category" maxlength="60" style="flex:0 0 140px" aria-label="Category">
+    <input class="input" name="score" type="number" step="any" min="0" placeholder="Score" required style="flex:0 0 96px" aria-label="Score">
+    <input class="input" name="max_score" type="number" step="any" min="0.01" placeholder="Out of" value="100" required style="flex:0 0 96px" aria-label="Points possible">
+    <input class="input" name="weight" type="number" step="any" min="0" max="100" placeholder="Weight %" style="flex:0 0 104px" aria-label="Weight percent">
+    <button class="btn btn-secondary">Add</button>
+  </form>
+</section>
+
+<section class="card">
+  <div class="card-head"><h2>Tasks for ENGL 102</h2><a class="link" href="tasks.html">All tasks</a></div>
+  <ul class="rows">
+    
+    <li class="row ">
+      <div class="row-main">
+        <div class="row-title">Read chapter 9 and annotate</div>
+        <div class="row-sub"><span class="prio medium">Medium</span></div>
+      </div>
+      <span class="due " data-due="2026-12-24">Thursday</span>
+    </li>
+    
+    <li class="row ">
+      <div class="row-main">
+        <div class="row-title">Argument essay draft</div>
+        <div class="row-sub"><span class="prio high">High</span></div>
+      </div>
+      <span class="due " data-due="2026-12-31">Dec 31</span>
+    </li>
+    
+  </ul>
+</section>
+
+<div class="modal" id="edit-course" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="edit-course-title">
+    <h2 id="edit-course-title">Edit ENGL 102</h2>
+    <form method="post" action="/courses/4">
+      
+<input type="hidden" name="csrf_token" value="00042489fec33810ebc8ca5ef5da64e8">
+<div class="form-grid">
+  <label class="field"><span>Course code</span>
+    <input class="input" name="code" required maxlength="20" placeholder="CS 171" value="ENGL 102"></label>
+  <label class="field"><span>Credits</span>
+    <input class="input" name="credits" type="number" min="0" max="12" step="0.5" value="3"></label>
+  <label class="field full"><span>Course name</span>
+    <input class="input" name="name" required maxlength="120" placeholder="Computer Programming I" value="Composition and Rhetoric II"></label>
+  <label class="field"><span>Instructor</span>
+    <input class="input" name="instructor" maxlength="120" placeholder="Optional" value="Dr. Morgan"></label>
+  <label class="field"><span>Target grade</span>
+    <input class="input" name="target" type="number" min="0" max="100" step="0.5" value="90">
+    <span class="hint">Percent you're aiming for</span></label>
+</div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
+        <button class="btn btn-primary">Save changes</button>
+      </div>
+    </form>
+    <form method="post" action="/courses/4/delete" data-confirm="Delete ENGL 102 and all of its grades? Linked tasks are kept"
+          style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line)">
+      <input type="hidden" name="csrf_token" value="00042489fec33810ebc8ca5ef5da64e8">
+      <button class="btn btn-danger btn-sm"><i data-lucide="trash-2" class="" aria-hidden="true"></i>Delete course</button>
+    </form>
+  </div>
+</div>
+
+    </main>
+  </div>
+</div>
+
+<aside class="drawer" id="assistant" aria-label="CoursePilot Assistant" data-on="true">
+  <div class="drawer-head">
+    <h2>Assistant</h2>
+    <span class="status ">Knows your courses and tasks</span>
+    <button class="btn btn-ghost icon-btn" data-close-assistant aria-label="Close assistant"><i data-lucide="x" class="icon-18" aria-hidden="true"></i></button>
+  </div>
+  <div class="chat-log" id="chat-log">
+    <div class="suggestions" id="suggestions">
+      
+      <p>Ask about your term. The assistant sees your courses, grades and open tasks.</p>
+      <button type="button">What's due this week?</button>
+      <button type="button">Which course needs the most attention?</button>
+      <button type="button">Make me a study plan for tomorrow</button>
+      
+    </div>
+  </div>
+  <form class="chat-form" id="chat-form">
+    <input class="input" id="chat-input" placeholder="Ask about your courses" autocomplete="off" >
+    <button class="btn btn-primary" aria-label="Send" ><i data-lucide="arrow-up" class="" aria-hidden="true"></i></button>
+  </form>
+</aside>
+
+
+<div class="toasts" id="toasts" aria-live="polite">
+  
+</div>
+</body>
+</html>

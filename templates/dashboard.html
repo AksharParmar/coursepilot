@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, grade, meter, due_class with context %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+{% set user = g.user %}
+<div class="page-head">
+  <div>
+    <h1>{{ user.term or "This term" }}</h1>
+    <p id="dash-date">{{ today.strftime("%A, %B %-d") }}{% if stats.this_week %} · {{ stats.this_week }} due in the next 7 days{% endif %}</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-secondary" href="{{ url_for('courses') }}">{{ icon("plus") }}Add course</a>
+    <button class="btn btn-primary" data-new-task>{{ icon("plus") }}New task</button>
+  </div>
+</div>
+
+{% if not user.courses and not user.tasks %}
+<div class="card empty">
+  <h3>Set up your term</h3>
+  <p>Add your courses to track grades and GPA, then add assignments and exams as tasks so they show up on your calendar.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="{{ url_for('courses') }}">{{ icon("book-open") }}Add your first course</a>
+    <form method="post" action="{{ url_for('sample_data') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn-secondary">Load a sample term</button>
+    </form>
+  </div>
+</div>
+{% else %}
+
+{% if checklist %}
+{% set done_n = checklist|selectattr(1)|list|length %}
+<section class="card checklist">
+  <div class="checklist-title">
+    <h2>Finish setting up</h2>
+    <p class="mono">{{ done_n }} of {{ checklist|length }} done</p>
+  </div>
+  <ol>
+    {% for label, done, endpoint in checklist %}
+    <li class="{{ 'done' if done }}"><a href="{{ url_for(endpoint) }}"><span class="ring">{% if done %}{{ icon("check") }}{% endif %}</span>{{ label }}</a></li>
+    {% endfor %}
+  </ol>
+  <form method="post" action="{{ url_for('dismiss_checklist') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn btn-ghost icon-btn" aria-label="Hide setup checklist">{{ icon("x") }}</button>
+  </form>
+</section>
+{% endif %}
+
+<section class="stats enter">
+  <div class="card stat">
+    <div class="stat-label">Estimated GPA</div>
+    <div class="stat-value">{{ "%.2f"|format(stats.gpa) if stats.gpa is not none else "—" }}<small>/ 4.0</small></div>
+    <div class="stat-note">{% if stats.graded_courses %}From current grades in {{ stats.graded_courses }} course{{ "s" if stats.graded_courses != 1 }}{% else %}Add grades to a course to see it{% endif %}</div>
+  </div>
+  <div class="card stat">
+    <div class="stat-label">Open tasks</div>
+    <div class="stat-value" data-stat="open">{{ stats.open }}</div>
+    <div class="stat-note">{{ stats.done }} completed this term</div>
+  </div>
+  <div class="card stat">
+    <div class="stat-label">Due in 7 days</div>
+    <div class="stat-value" data-stat="week">{{ stats.this_week }}</div>
+    <div class="stat-note">{% if upcoming and not upcoming[0].is_overdue %}Next: {{ upcoming[0].title }}, {{ upcoming[0].due_date|relative_due|lower }}{% else %}{% set nxt = upcoming|rejectattr("is_overdue")|first %}{% if nxt %}Next: {{ nxt.title }}, {{ nxt.due_date|relative_due|lower }}{% else %}Nothing scheduled{% endif %}{% endif %}</div>
+  </div>
+  <div class="card stat">
+    <div class="stat-label">Overdue</div>
+    <div class="stat-value" data-stat="overdue">{{ stats.overdue }}</div>
+    <div class="stat-note {{ 'bad' if stats.overdue }}">{{ "Past their due date and still open" if stats.overdue else "You're caught up" }}</div>
+  </div>
+</section>
+
+<div class="dash-grid">
+  <div class="dash-col">
+    <section class="card">
+      <div class="card-head">
+        <div><h2>Course standing</h2><div class="sub">Current grade against your target, marked by the tick</div></div>
+        <a class="link" href="{{ url_for('courses') }}">All courses</a>
+      </div>
+      {% if user.courses %}
+      <ul class="standing">
+        {% for c in user.courses %}
+        <li><a href="{{ url_for('course_detail', course_id=c.id) }}">
+          <div class="course"><div class="code">{{ c.code }}</div><div class="name">{{ c.name }}</div></div>
+          <div class="pct">{{ c.percent|pct }}</div>
+          {{ grade(c) }}
+          {{ meter(c) }}
+          <div class="meta">{% if c.percent is none %}No grades yet{% elif c.percent >= c.target %}On target{% else %}{{ "%.1f"|format(c.target - c.percent) }} below target{% endif %}</div>
+        </a></li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <div class="empty-sm">No courses yet. <a class="link" href="{{ url_for('courses') }}">Add one</a> to track grades</div>
+      {% endif %}
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div><h2>Up next</h2><div class="sub">Open tasks due in the next two weeks</div></div>
+        <a class="link" href="{{ url_for('tasks') }}">All tasks</a>
+      </div>
+      <ul class="rows" id="upcoming">
+        {% for t in upcoming %}
+        <li class="row" data-id="{{ t.id }}">
+          <button class="tick" data-act="toggle" aria-label="Mark as done">{{ icon("check") }}</button>
+          <div class="row-main">
+            <div class="row-title">{{ t.title }}</div>
+            <div class="row-sub">
+              {% if t.course %}<span class="course-tag">{{ t.course.code }}</span>{% endif %}
+              <span class="prio {{ t.priority }}">{{ t.priority|capitalize }}</span>
+            </div>
+          </div>
+          <div class="row-end"><span class="due {{ due_class(t) }}" {% if t.due_date %}data-due="{{ t.due_date.isoformat() }}"{% endif %}>{{ t.due_date|relative_due }}</span></div>
+        </li>
+        {% else %}
+        <li class="empty-sm">Nothing due in the next two weeks</li>
+        {% endfor %}
+      </ul>
+      <form class="quick-add" id="quick-add">
+        <input class="input" name="title" placeholder="Add a task" required maxlength="200" aria-label="Task title">
+        <input class="input" type="date" name="due_date" aria-label="Due date">
+        <button class="btn btn-secondary">Add</button>
+      </form>
+    </section>
+  </div>
+
+  <aside class="card" id="mini-cal-card">
+    <div class="mini-cal">
+      <div class="cal-nav">
+        <h2 id="mini-title"></h2>
+        <button class="btn btn-ghost icon-btn" id="mini-prev" aria-label="Previous month">{{ icon("chevron-left") }}</button>
+        <button class="btn btn-ghost icon-btn" id="mini-next" aria-label="Next month">{{ icon("chevron-right") }}</button>
+      </div>
+      <div class="mini-grid" id="mini-grid"></div>
+    </div>
+    <div class="day-list-head"><span id="day-title"></span><span id="day-count"></span></div>
+    <ul class="rows" id="day-list"></ul>
+  </aside>
+</div>
+{% endif %}
+
+{% include "_task_modal.html" %}
+{% endblock %}
+
+{% block head %}
+<script>window.CAL_TASKS = {{ cal_tasks|safe }};</script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+{% endblock %}

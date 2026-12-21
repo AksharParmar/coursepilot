@@ -1,77 +1,207 @@
-# CoursePilot
+<p align="center">
+  <img src="static/img/mark.svg" width="64" alt="CoursePilot logo">
+</p>
 
-## Description
+<h1 align="center">CoursePilot</h1>
 
-CoursePilot is a student-focused web application that helps users plan courses, track assignments, and receive reminders for academic deadlines. It combines a Flask-powered backend with a responsive front end to streamline campus life.
+<p align="center">
+  A term planner for university students that keeps grades, deadlines and GPA in one place.<br>
+  Flask · SQLite · vanilla JS · Gemini
+</p>
 
-## Table of Contents
+<p align="center">
+  <a href="https://aksharparmar.github.io/coursepilot-main/"><b>Open the live demo</b></a> ·
+  <a href="#run-it-locally">Run it locally</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#how-grades-are-calculated">Grade math</a>
+</p>
 
-* [Features](#features)
-* [Prerequisites](#prerequisites)
-* [Installation](#installation)
-* [Usage](#usage)
+![CoursePilot dashboard](docs/screenshots/dashboard.png)
 
+## Try it
+
+- **Live demo, no account:** [aksharparmar.github.io/coursepilot-main](https://aksharparmar.github.io/coursepilot-main/) is a static build of the app with a sample term. You can add, edit, complete and delete tasks there and they're saved in your browser. Grades, courses and the assistant need the Flask server.
+- **Full app:** run it locally (about a minute, see below) and open `/demo`. Every visitor to `/demo` gets their own private copy of the sample term with everything working.
 
 ## Features
 
-* **Grade Calculator:** 
-* **AI Assistant:**
-* **Calendar:**
-* **GPA Calculator:**
+### Dashboard
+The home screen for the term, laid out like a planner:
 
-## Prerequisites
+- **Stat row:** estimated term GPA, open tasks, what's due in the next 7 days (and the next item), and anything overdue
+- **Course standing:** every course's current grade as a bar against the target you set, with the letter grade. Courses at or above target turn teal
+- **Up next:** open tasks due in the next two weeks, with priority and course. Tick one off right there, or add a task with the quick-add row
+- **Month calendar:** a dot on each day with something due. Click a day to see its tasks or add one
+- **Getting-started checklist** for new accounts: set your term, add a course, enter a grade, add a task. It disappears once it's done or dismissed
 
-* Python 3.8+
-* pip (or another Python package manager)
-* SQLite 3
-* (Optional) virtualenv for environment isolation
+### Courses and gradebook
+| Courses | Course detail |
+|---|---|
+| ![Courses](docs/screenshots/courses.png) | ![Course detail](docs/screenshots/course-detail.png) |
 
-## Installation
+- Add courses with a code, name, credits, instructor and **target grade**
+- Enter graded items (score, points possible, category and an optional **weight** from the syllabus)
+- The current grade updates as you add items. It's **weighted** when every item has a weight, otherwise it's **total points**
+- **What you need:** for weighted courses CoursePilot tells you the average you need on the rest of the term to finish at your target, for example *"To finish at 93%, average 96.9% on the remaining 55% of the grade"*. It also says when the target is already locked in or out of reach
+- Each course page lists its linked tasks. Edit or delete a course from the same page
 
-1. **Clone the repository:**
+### GPA calculator
+![GPA calculator](docs/screenshots/gpa.png)
 
-   ```bash
-   git clone https://gitlab.cci.drexel.edu/cid/2425/ws1023/63/12/coursepilot.git
-   cd coursepilot
-   ```
-2. **Create and activate a virtual environment:**
+- Starts from the letter grade you currently have in each course, with its credits
+- Change any grade or credit value to run **what-if** scenarios. *Reset to my courses* brings back the real numbers
+- Add your GPA and credits from earlier terms to get a **cumulative GPA**. Those two numbers are remembered in your browser
+- Uses the 4.0 scale with thirds (A- 3.67, B+ 3.33 and so on), shown next to the result
 
-   ```bash
-   python3 -m venv venv
-   # macOS/Linux
-   source venv/bin/activate
-   # Windows (PowerShell)
-   venv\Scripts\Activate.ps1
-   ```
-3. **Install dependencies:**
+### Tasks
+| Task list | Task editor |
+|---|---|
+| ![Tasks](docs/screenshots/tasks.png) | ![Task editor](docs/screenshots/task-editor.png) |
 
-   ```bash
-   pip install -r requirements.txt
-   ```
-4. **Initialize the database:**
+- Tasks have a title, due date, **priority** (high, medium, low), an optional course and notes
+- Filters: **Open, Next 7 days, Overdue, Done, All**, each with a live count, plus a course filter
+- Sort by due date, priority or course
+- Complete, edit or delete from the list without reloading. Due dates read as *Today, Tomorrow, Friday, Dec 29*, and they turn amber when close and red when overdue
 
-   ```bash
-   flask db upgrade
-   ```
+### Calendar
+![Calendar](docs/screenshots/calendar.png)
 
+- **Month** and **week** views with previous, next and today controls
+- Every task with a due date, colored by priority and tagged with its course. Completed tasks are struck through
+- Click an empty day to add a task already dated for it. Click a task to edit it
 
-## Usage
+### Assistant
+![Assistant](docs/screenshots/assistant.png)
 
-**With Flask:**
+- A side panel available on every page. Open it with the **/** key or the *Ask the assistant* button
+- Powered by **Google Gemini** (`gemini-2.5-flash` by default) through the official `google-genai` SDK
+- Each request includes the student's courses, current grades, graded items and open tasks, so it can answer *"What's due this week?"*, *"Which course needs the most attention?"* or *"Make me a study plan for tomorrow"* about their own term
+- Keeps the conversation history. Without an API key it shows itself as offline and the rest of the app works normally
 
-python app.py
+### Onboarding, demo and accounts
+| Sign in | Onboarding |
+|---|---|
+| ![Sign in](docs/screenshots/login.png) | ![Onboarding](docs/screenshots/onboarding.png) |
 
-## Directory Structure
+- **Three-step setup** after sign-up: about you (school, major, term, with the current Drexel quarter suggested), your courses, and what's due. Every step can be skipped, and there's an option to fill the account with a sample term instead
+- **One-click demo** from the sign-in page. Demo accounts are isolated per visitor and cleaned up after 24 hours
+- Accounts with hashed passwords, *keep me signed in for 30 days*, a profile (name, school, major, term, photo upload) and password changes
+
+### Works on phones
+<img src="docs/screenshots/mobile.png" width="320" alt="CoursePilot on a phone">
+
+The sidebar folds into a menu, stat cards stack two by two, and the calendar switches to dots.
+
+## How grades are calculated
+
+The grade math lives in [`grading.py`](grading.py), separate from Flask so it can be tested on its own.
+
+| Percent | Letter | Points | | Percent | Letter | Points |
+|---|---|---|---|---|---|---|
+| 97+ | A+ | 4.00 | | 77+ | C+ | 2.33 |
+| 93+ | A | 4.00 | | 73+ | C | 2.00 |
+| 90+ | A- | 3.67 | | 70+ | C- | 1.67 |
+| 87+ | B+ | 3.33 | | 67+ | D+ | 1.33 |
+| 83+ | B | 3.00 | | 60+ | D | 1.00 |
+| 80+ | B- | 2.67 | | below 60 | F | 0.00 |
+
+- **Weighted course** (every item has a weight): `Σ(weight × score / max) / Σ weight`
+- **Points course** (any item without a weight): `Σ score / Σ max`
+- **Needed on the rest:** `(target − Σ(weight × score / max)) / (100 − Σ weight)`
+- **GPA:** `Σ(points × credits) / Σ credits`, using each course's current letter
+
+## Run it locally
+
+You need Python 3.10 or newer.
+
+```bash
+git clone https://github.com/AksharParmar/coursepilot-main.git
+cd coursepilot-main
+python3 -m venv venv
+source venv/bin/activate            # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env                # add GOOGLE_API_KEY to turn on the assistant
+flask --app app run
+```
+
+Open <http://localhost:5000>. From there you can:
+
+- click **Explore the demo** for a pre-filled account, or
+- create an account and go through setup, or
+- create a fixed demo login with `flask --app app seed-demo`, which gives you `demo@coursepilot.app` / `coursepilot`
+
+### Configuration
+
+| Variable | What it does | Default |
+|---|---|---|
+| `GOOGLE_API_KEY` | Turns on the assistant. Get a key at [aistudio.google.com](https://aistudio.google.com/apikey) | off |
+| `GEMINI_MODEL` | Gemini model for the assistant | `gemini-2.5-flash` |
+| `SECRET_KEY` | Signs session cookies. Set it so sign-ins survive restarts | random per run |
+| `DATABASE_URL` | Any SQLAlchemy URL | `sqlite:///coursepilot.db` in `instance/` |
+
+### Tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+The tests cover the grade and GPA math, sign-up and onboarding, CSRF protection, task CRUD scoped to each user, the gradebook flow, the demo, and that every page renders.
+
+## The static demo
+
+`python scripts/build_demo.py` renders every page of a demo account into `docs/` as plain HTML. [`static/js/static-demo.js`](static/js/static-demo.js) stands in for the server in the browser: it stores tasks in `localStorage`, shifts the sample dates so the term always sits around today, and explains anything that needs the server instead of failing. GitHub Pages serves `docs/` from the `main` branch.
+
+Rebuild and commit `docs/` after changing templates or styles.
+
+## Project structure
 
 ```
-coursepilot/
-├── app/                # Flask application modules
-│   ├── templates/      # HTML templates
-│   ├── static/         # CSS, JS, images
-│   ├── instance      # Database models
-│   ├── .venv
-├── app.py              # App entry point
-└── README.md           # Project documentation
+app.py               routes, auth, CSRF, JSON API, onboarding, demo, CLI
+models.py            User, Course, Assessment, Task (SQLAlchemy)
+grading.py           letter scale, course percent, needed-on-remaining, GPA
+assistant.py         Gemini client and the student context it sends
+sample_data.py       the sample term, dated relative to today
+templates/           Jinja templates: layout, pages, macros, modals
+static/css/app.css   the whole design system
+static/js/           app.js (shared), dashboard, tasks, calendar, gpa, static-demo
+scripts/build_demo.py  builds the static demo into docs/
+tests/               pytest suite
 ```
 
+### JSON API
 
+All write requests need the `X-CSRF-Token` header (the token is in a `<meta name="csrf-token">` tag), and every route only sees the signed-in user's data.
+
+| Method | Route | Purpose |
+|---|---|---|
+| `GET` | `/api/tasks` | List your tasks |
+| `POST` | `/api/tasks` | Create a task: `title`, `due_date`, `priority`, `course_id`, `notes` |
+| `PATCH` | `/api/tasks/<id>` | Update any of those fields or `is_done` |
+| `DELETE` | `/api/tasks/<id>` | Delete a task |
+| `POST` | `/api/chat` | Ask the assistant: `message`, optional `history` |
+
+Courses, graded items and the profile use plain HTML forms with redirects, so they work without JavaScript.
+
+## Design
+
+The interface was rebuilt from a set of separate pages, each with its own styles and emoji icons, into one design system:
+
+- graphite neutrals with the CoursePilot teal as the only accent
+- [Geist](https://vercel.com/font) for the interface and Geist Mono for course codes and meta
+- [Lucide](https://lucide.dev) line icons at one size and stroke
+- a 4px spacing grid and one easing curve
+- a letter-grade badge used wherever a grade appears
+
+The logo is a flat heading arrow, for the *pilot* in the name, in [`static/img/mark.svg`](static/img/mark.svg).
+
+<details>
+<summary>Before the redesign</summary>
+
+![The original dashboard](docs/screenshots/before-dashboard.png)
+
+</details>
+
+## Credits
+
+CoursePilot started as a Drexel University class project and was rebuilt as a full app. Built by [Akshar Parmar](https://github.com/AksharParmar).

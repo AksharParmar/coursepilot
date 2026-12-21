@@ -1,0 +1,118 @@
+{% extends "layout.html" %}
+{% from "_macros.html" import icon with context %}
+{% block title %}Set up your term{% endblock %}
+
+{% set steps = ["About you", "Your courses", "What's due"] %}
+
+{% block body %}
+<div class="onboard">
+  <header class="onboard-top">
+    <span class="brand"><img src="{{ url_for('static', filename='img/mark.svg') }}" alt=""><span class="wordmark">Course<span>Pilot</span></span></span>
+    <ol class="stepper" aria-label="Setup progress">
+      {% for s in steps %}
+      <li class="{{ 'done' if loop.index < step }} {{ 'current' if loop.index == step }}" {% if loop.index == step %}aria-current="step"{% endif %}>
+        <span class="dot">{% if loop.index < step %}{{ icon("check") }}{% else %}{{ loop.index }}{% endif %}</span>{{ s }}
+      </li>
+      {% endfor %}
+    </ol>
+    <a class="link hide-sm" href="{{ url_for('welcome', step=3, skip=1) }}">Skip setup</a>
+  </header>
+
+  <main class="onboard-main enter">
+    {% if step == 1 %}
+    <div class="onboard-head">
+      <div class="mono muted">Step 1 of 3</div>
+      <h1>Hi {{ g.user.first_name }}. Tell us about your term</h1>
+      <p>This labels your dashboard and gives the assistant context when you ask about your classes.</p>
+    </div>
+    <form class="card card-pad" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="form-grid">
+        <label class="field full"><span>Name</span><input class="input input-lg" name="name" value="{{ g.user.name }}" required maxlength="120"></label>
+        <label class="field"><span>School</span><input class="input input-lg" name="school" value="{{ g.user.school }}" maxlength="120" placeholder="Drexel University"></label>
+        <label class="field"><span>Major</span><input class="input input-lg" name="major" value="{{ g.user.major }}" maxlength="120" placeholder="Computer Science"></label>
+        <label class="field full"><span>Current term</span><input class="input input-lg" name="term" value="{{ g.user.term or suggested_term }}" maxlength="60">
+          <span class="hint">Shown as the title of your dashboard. Change it when the term changes</span></label>
+      </div>
+      <div class="onboard-actions">
+        <button class="btn btn-primary btn-lg">Continue{{ icon("arrow-right") }}</button>
+      </div>
+    </form>
+    <form class="onboard-alt" method="post" action="{{ url_for('sample_data') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      Just looking around? <button class="link-btn">Fill my account with a sample term</button>
+    </form>
+
+    {% elif step == 2 %}
+    <div class="onboard-head">
+      <div class="mono muted">Step 2 of 3</div>
+      <h1>Add the courses you're taking</h1>
+      <p>Credits are used for your GPA. You can add grades, targets and instructors later from each course page.</p>
+    </div>
+    <form class="card" method="post" id="course-rows">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {% if g.user.courses %}
+      <ul class="rows">
+        {% for c in g.user.courses %}
+        <li class="row"><span class="tick" style="background:var(--accent);border-color:var(--accent);color:#fff">{{ icon("check") }}</span>
+          <div class="row-main"><div class="row-title">{{ c.name }}</div><div class="row-sub"><span class="course-tag">{{ c.code }}</span><span>{{ "%g"|format(c.credits) }} credits</span></div></div></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      <div class="onboard-table">
+        <div class="onboard-row head"><span>Code</span><span>Course name</span><span>Credits</span></div>
+        {% for i in range(3 if not g.user.courses else 1) %}
+        <div class="onboard-row">
+          <input class="input" name="code" placeholder="{{ ['CS 171', 'MATH 122', 'ENGL 102'][i] }}" maxlength="20" aria-label="Course code">
+          <input class="input" name="name" placeholder="{{ ['Computer Programming I', 'Calculus II', 'Composition and Rhetoric II'][i] }}" maxlength="120" aria-label="Course name">
+          <input class="input" name="credits" type="number" min="0" max="12" step="0.5" value="{{ [3, 4, 3][i] }}" aria-label="Credits">
+        </div>
+        {% endfor %}
+        <button type="button" class="btn btn-ghost btn-sm" data-add-row style="align-self:flex-start">{{ icon("plus") }}Another course</button>
+      </div>
+      <div class="onboard-actions card-pad" style="padding-top:0">
+        <a class="btn btn-ghost btn-lg" href="{{ url_for('welcome', step=2, skip=1) }}">Skip for now</a>
+        <button class="btn btn-primary btn-lg">Continue{{ icon("arrow-right") }}</button>
+      </div>
+    </form>
+
+    {% else %}
+    <div class="onboard-head">
+      <div class="mono muted">Step 3 of 3</div>
+      <h1>What's coming up?</h1>
+      <p>Add a few assignments or exams from your syllabus. They show up on your dashboard and calendar, sorted by due date.</p>
+    </div>
+    <form class="card" method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="onboard-table">
+        <div class="onboard-row tasks head"><span>Task</span><span>Course</span><span>Due</span></div>
+        {% for i in range(3) %}
+        <div class="onboard-row tasks">
+          <input class="input" name="title" placeholder="{{ ['Problem set 1', 'Lab 2', 'Midterm'][i] }}" maxlength="200" aria-label="Task">
+          <select class="select" name="course_id" aria-label="Course">
+            <option value="">No course</option>
+            {% for c in g.user.courses %}<option value="{{ c.id }}" {{ 'selected' if loop.index0 == i % (g.user.courses|length) }}>{{ c.code }}</option>{% endfor %}
+          </select>
+          <input class="input" type="date" name="due_date" aria-label="Due date">
+        </div>
+        {% endfor %}
+      </div>
+      <div class="onboard-actions card-pad" style="padding-top:0">
+        <a class="btn btn-ghost btn-lg" href="{{ url_for('welcome', step=3, skip=1) }}">Skip for now</a>
+        <button class="btn btn-primary btn-lg">Go to my dashboard{{ icon("arrow-right") }}</button>
+      </div>
+    </form>
+    {% endif %}
+  </main>
+</div>
+
+<script>
+  document.querySelector("[data-add-row]")?.addEventListener("click", (e) => {
+    const rows = document.querySelectorAll(".onboard-row:not(.head)");
+    const clone = rows[rows.length - 1].cloneNode(true);
+    clone.querySelectorAll("input").forEach((i) => { i.value = i.name === "credits" ? 3 : ""; i.placeholder = ""; });
+    e.currentTarget.before(clone);
+    clone.querySelector("input").focus();
+  });
+</script>
+{% endblock %}

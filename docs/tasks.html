@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="00042489fec33810ebc8ca5ef5da64e8">
+  <title>Tasks · CoursePilot</title>
+  <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/app.css">
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <script src="static/js/app.js" defer></script>
+  
+<script>window.TASKS = [{"id": 1, "title": "Lab 6: Recursion", "notes": "", "due_date": "2026-12-22", "priority": "high", "is_done": false, "is_overdue": false, "course_id": 1, "course_code": "CS 171"}, {"id": 2, "title": "Problem set 4", "notes": "", "due_date": "2026-12-23", "priority": "high", "is_done": false, "is_overdue": false, "course_id": 2, "course_code": "MATH 122"}, {"id": 3, "title": "Read chapter 9 and annotate", "notes": "", "due_date": "2026-12-24", "priority": "medium", "is_done": false, "is_overdue": false, "course_id": 4, "course_code": "ENGL 102"}, {"id": 4, "title": "Prototype review with team", "notes": "", "due_date": "2026-12-25", "priority": "medium", "is_done": false, "is_overdue": false, "course_id": 3, "course_code": "CI 102"}, {"id": 5, "title": "Office hours: ask about series convergence", "notes": "", "due_date": "2026-12-26", "priority": "low", "is_done": false, "is_overdue": false, "course_id": 2, "course_code": "MATH 122"}, {"id": 6, "title": "Homework 5", "notes": "", "due_date": "2026-12-29", "priority": "medium", "is_done": false, "is_overdue": false, "course_id": 1, "course_code": "CS 171"}, {"id": 7, "title": "Argument essay draft", "notes": "", "due_date": "2026-12-31", "priority": "high", "is_done": false, "is_overdue": false, "course_id": 4, "course_code": "ENGL 102"}, {"id": 8, "title": "Quiz 4 prep", "notes": "", "due_date": "2027-01-02", "priority": "medium", "is_done": false, "is_overdue": false, "course_id": 2, "course_code": "MATH 122"}, {"id": 9, "title": "Book advising appointment", "notes": "", "due_date": "2026-12-27", "priority": "low", "is_done": false, "is_overdue": false, "course_id": null, "course_code": null}, {"id": 10, "title": "Usability test sessions", "notes": "", "due_date": "2026-12-20", "priority": "high", "is_done": false, "is_overdue": true, "course_id": 3, "course_code": "CI 102"}, {"id": 11, "title": "Lab 5: Lists", "notes": "", "due_date": "2026-12-18", "priority": "medium", "is_done": true, "is_overdue": false, "course_id": 1, "course_code": "CS 171"}, {"id": 12, "title": "Problem set 3", "notes": "", "due_date": "2026-12-16", "priority": "high", "is_done": true, "is_overdue": false, "course_id": 2, "course_code": "MATH 122"}];</script>
+<script src="static/js/tasks.js" defer></script>
+
+<script>window.DEMO_SEED = {"built": "2026-12-21", "tasks": [{"id": 1, "title": "Lab 6: Recursion", "notes": "", "due_date": "2026-12-22", "priority": "high", "is_done": false, "is_overdue": false, "course_id": 1, "course_code": "CS 171"}, {"id": 2, "title": "Problem set 4", "notes": "", "due_date": "2026-12-23", "priority": "high", "is_done": false, "is_overdue": false, "course_id": 2, "course_code": "MATH 122"}, {"id": 3, "title": "Read chapter 9 and annotate", "notes": "", "due_date": "2026-12-24", "priority": "medium", "is_done": false, "is_overdue": false, "course_id": 4, "course_code": "ENGL 102"}, {"id": 4, "title": "Prototype review with team", "notes": "", "due_date": "2026-12-25", "priority": "medium", "is_done": false, "is_overdue": false, "course_id": 3, "course_code": "CI 102"}, {"id": 5, "title": "Office hours: ask about series convergence", "notes": "", "due_date": "2026-12-26", "priority": "low", "is_done": false, "is_overdue": false, "course_id": 2, "course_code": "MATH 122"}, {"id": 6, "title": "Homework 5", "notes": "", "due_date": "2026-12-29", "priority": "medium", "is_done": false, "is_overdue": false, "course_id": 1, "course_code": "CS 171"}, {"id": 7, "title": "Argument essay draft", "notes": "", "due_date": "2026-12-31", "priority": "high", "is_done": false, "is_overdue": false, "course_id": 4, "course_code": "ENGL 102"}, {"id": 8, "title": "Quiz 4 prep", "notes": "", "due_date": "2027-01-02", "priority": "medium", "is_done": false, "is_overdue": false, "course_id": 2, "course_code": "MATH 122"}, {"id": 9, "title": "Book advising appointment", "notes": "", "due_date": "2026-12-27", "priority": "low", "is_done": false, "is_overdue": false, "course_id": null, "course_code": null}, {"id": 10, "title": "Usability test sessions", "notes": "", "due_date": "2026-12-20", "priority": "high", "is_done": false, "is_overdue": true, "course_id": 3, "course_code": "CI 102"}, {"id": 11, "title": "Lab 5: Lists", "notes": "", "due_date": "2026-12-18", "priority": "medium", "is_done": true, "is_overdue": false, "course_id": 1, "course_code": "CS 171"}, {"id": 12, "title": "Problem set 3", "notes": "", "due_date": "2026-12-16", "priority": "high", "is_done": true, "is_overdue": false, "course_id": 2, "course_code": "MATH 122"}], "courses": [{"id": 3, "code": "CI 102"}, {"id": 1, "code": "CS 171"}, {"id": 4, "code": "ENGL 102"}, {"id": 2, "code": "MATH 122"}]};</script>
+<script src="static/js/static-demo.js"></script>
+</head>
+<body>
+
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="index.html"><img src="static/img/mark.svg" alt=""><span class="wordmark">Course<span>Pilot</span></span></a>
+
+    <div class="nav-label">Plan</div>
+    <nav class="nav"><a href="index.html" >
+  <i data-lucide="layout-dashboard" class="" aria-hidden="true"></i>Dashboard
+  
+  
+</a><a href="tasks.html" aria-current="page">
+  <i data-lucide="list-checks" class="" aria-hidden="true"></i>Tasks
+  <span class="count">10</span>
+  
+</a><a href="calendar.html" >
+  <i data-lucide="calendar-days" class="" aria-hidden="true"></i>Calendar
+  
+  
+</a></nav>
+
+    <div class="nav-label">Grades</div>
+    <nav class="nav"><a href="courses.html" >
+  <i data-lucide="book-open" class="" aria-hidden="true"></i>Courses
+  
+  <span class="count">4</span>
+</a><a href="gpa.html" >
+  <i data-lucide="calculator" class="" aria-hidden="true"></i>GPA calculator
+  
+  
+</a></nav>
+
+    <div class="nav-label">Help</div>
+    <nav class="nav">
+      <a href="#" data-open-assistant><i data-lucide="message-circle" class="" aria-hidden="true"></i>Assistant<span class="count"><span class="kbd">/</span></span></a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <a class="me" href="profile.html" >
+        <span class="avatar " aria-hidden="true">JL</span>
+        <span class="me-text">
+          <span class="me-name">Jordan Lee</span>
+          <span class="me-sub">Drexel University</span>
+        </span>
+        <i data-lucide="settings" class="" aria-hidden="true"></i>
+      </a>
+      <form method="post" action="/logout">
+        <input type="hidden" name="csrf_token" value="00042489fec33810ebc8ca5ef5da64e8">
+        <button class="btn btn-ghost btn-block" style="justify-content:flex-start;margin-top:4px;padding:0 10px"><i data-lucide="log-out" class="" aria-hidden="true"></i>Sign out</button>
+      </form>
+    </div>
+  </aside>
+
+  <div class="main">
+    
+    <div class="demo-bar" id="demo-bar"><span>Static demo with sample data<span class="hide-sm">. Tasks save in your browser, the assistant needs the full app</span></span><a href="https://github.com/AksharParmar/coursepilot-main">Get CoursePilot on GitHub</a></div>
+    
+    <header class="topbar">
+      <button class="btn btn-ghost icon-btn menu-btn" data-toggle-sidebar aria-label="Open menu"><i data-lucide="menu" class="icon-18" aria-hidden="true"></i></button>
+      <div class="crumb">Fall 2026 / <strong>Tasks</strong></div>
+      <div class="topbar-actions">
+        <button class="btn btn-secondary btn-sm" data-open-assistant><i data-lucide="message-circle" class="" aria-hidden="true"></i><span class="hide-sm">Ask the assistant</span></button>
+      </div>
+    </header>
+
+    <main class="content">
+      
+<div class="page-head">
+  <div>
+    <h1>Tasks</h1>
+    <p>Assignments, exams and anything else with a due date</p>
+  </div>
+  <div class="actions"><button class="btn btn-primary" data-new-task><i data-lucide="plus" class="" aria-hidden="true"></i>New task</button></div>
+</div>
+
+<section class="card">
+  <div class="toolbar">
+    <div class="segmented" id="filters" role="group" aria-label="Filter tasks">
+      <button data-filter="open" aria-pressed="true">Open<span class="n"></span></button>
+      <button data-filter="week" aria-pressed="false">Next 7 days<span class="n"></span></button>
+      <button data-filter="overdue" aria-pressed="false">Overdue<span class="n"></span></button>
+      <button data-filter="done" aria-pressed="false">Done<span class="n"></span></button>
+      <button data-filter="all" aria-pressed="false">All<span class="n"></span></button>
+    </div>
+    <div class="spacer"></div>
+    <select class="select" id="course-filter" aria-label="Course">
+      <option value="">All courses</option>
+      <option value="3">CI 102</option><option value="1">CS 171</option><option value="4">ENGL 102</option><option value="2">MATH 122</option>
+    </select>
+    <select class="select" id="sort" aria-label="Sort">
+      <option value="due">Sort by due date</option>
+      <option value="priority">Sort by priority</option>
+      <option value="course">Sort by course</option>
+    </select>
+  </div>
+  <ul class="rows" id="task-list"></ul>
+  <form class="quick-add" id="quick-add">
+    <input class="input" name="title" placeholder="Add a task" required maxlength="200" aria-label="Task title">
+    <select class="select" name="course_id" style="flex:0 0 128px" aria-label="Course">
+      <option value="">No course</option>
+      <option value="3">CI 102</option><option value="1">CS 171</option><option value="4">ENGL 102</option><option value="2">MATH 122</option>
+    </select>
+    <select class="select" name="priority" style="flex:0 0 112px" aria-label="Priority">
+      <option value="high">High</option><option value="medium" selected>Medium</option><option value="low">Low</option>
+    </select>
+    <input class="input" type="date" name="due_date" aria-label="Due date">
+    <button class="btn btn-secondary">Add</button>
+  </form>
+</section>
+
+<div class="modal" id="task-modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="task-modal-title">
+    <h2 id="task-modal-title">New task</h2>
+    <form>
+      <div class="form-grid">
+        <label class="field full"><span>Title</span>
+          <input class="input" name="title" required maxlength="200" placeholder="Problem set 5"></label>
+        <label class="field"><span>Course</span>
+          <select class="select" name="course_id">
+            <option value="">No course</option>
+            <option value="3">CI 102</option><option value="1">CS 171</option><option value="4">ENGL 102</option><option value="2">MATH 122</option>
+          </select></label>
+        <label class="field"><span>Due date</span>
+          <input class="input" type="date" name="due_date"></label>
+        <label class="field full"><span>Priority</span>
+          <select class="select" name="priority">
+            <option value="high">High</option>
+            <option value="medium" selected>Medium</option>
+            <option value="low">Low</option>
+          </select></label>
+        <label class="field full"><span>Notes</span>
+          <textarea class="textarea" name="notes" maxlength="500" placeholder="Optional"></textarea></label>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
+        <button type="submit" class="btn btn-primary">Add task</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+    </main>
+  </div>
+</div>
+
+<aside class="drawer" id="assistant" aria-label="CoursePilot Assistant" data-on="true">
+  <div class="drawer-head">
+    <h2>Assistant</h2>
+    <span class="status ">Knows your courses and tasks</span>
+    <button class="btn btn-ghost icon-btn" data-close-assistant aria-label="Close assistant"><i data-lucide="x" class="icon-18" aria-hidden="true"></i></button>
+  </div>
+  <div class="chat-log" id="chat-log">
+    <div class="suggestions" id="suggestions">
+      
+      <p>Ask about your term. The assistant sees your courses, grades and open tasks.</p>
+      <button type="button">What's due this week?</button>
+      <button type="button">Which course needs the most attention?</button>
+      <button type="button">Make me a study plan for tomorrow</button>
+      
+    </div>
+  </div>
+  <form class="chat-form" id="chat-form">
+    <input class="input" id="chat-input" placeholder="Ask about your courses" autocomplete="off" >
+    <button class="btn btn-primary" aria-label="Send" ><i data-lucide="arrow-up" class="" aria-hidden="true"></i></button>
+  </form>
+</aside>
+
+
+<div class="toasts" id="toasts" aria-live="polite">
+  
+</div>
+</body>
+</html>

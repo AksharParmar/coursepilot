@@ -1,6 +1,0 @@
-Class: Grade
-Math: 90
-Calc: 85
-ci102: 85
-english: 85
-ci103: 100

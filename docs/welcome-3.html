@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="00042489fec33810ebc8ca5ef5da64e8">
+  <title>Set up your term · CoursePilot</title>
+  <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/app.css">
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <script src="static/js/app.js" defer></script>
+  
+<script>window.DEMO_SEED = {"built": "2026-12-21", "tasks": [{"id": 1, "title": "Lab 6: Recursion", "notes": "", "due_date": "2026-12-22", "priority": "high", "is_done": false, "is_overdue": false, "course_id": 1, "course_code": "CS 171"}, {"id": 2, "title": "Problem set 4", "notes": "", "due_date": "2026-12-23", "priority": "high", "is_done": false, "is_overdue": false, "course_id": 2, "course_code": "MATH 122"}, {"id": 3, "title": "Read chapter 9 and annotate", "notes": "", "due_date": "2026-12-24", "priority": "medium", "is_done": false, "is_overdue": false, "course_id": 4, "course_code": "ENGL 102"}, {"id": 4, "title": "Prototype review with team", "notes": "", "due_date": "2026-12-25", "priority": "medium", "is_done": false, "is_overdue": false, "course_id": 3, "course_code": "CI 102"}, {"id": 5, "title": "Office hours: ask about series convergence", "notes": "", "due_date": "2026-12-26", "priority": "low", "is_done": false, "is_overdue": false, "course_id": 2, "course_code": "MATH 122"}, {"id": 6, "title": "Homework 5", "notes": "", "due_date": "2026-12-29", "priority": "medium", "is_done": false, "is_overdue": false, "course_id": 1, "course_code": "CS 171"}, {"id": 7, "title": "Argument essay draft", "notes": "", "due_date": "2026-12-31", "priority": "high", "is_done": false, "is_overdue": false, "course_id": 4, "course_code": "ENGL 102"}, {"id": 8, "title": "Quiz 4 prep", "notes": "", "due_date": "2027-01-02", "priority": "medium", "is_done": false, "is_overdue": false, "course_id": 2, "course_code": "MATH 122"}, {"id": 9, "title": "Book advising appointment", "notes": "", "due_date": "2026-12-27", "priority": "low", "is_done": false, "is_overdue": false, "course_id": null, "course_code": null}, {"id": 10, "title": "Usability test sessions", "notes": "", "due_date": "2026-12-20", "priority": "high", "is_done": false, "is_overdue": true, "course_id": 3, "course_code": "CI 102"}, {"id": 11, "title": "Lab 5: Lists", "notes": "", "due_date": "2026-12-18", "priority": "medium", "is_done": true, "is_overdue": false, "course_id": 1, "course_code": "CS 171"}, {"id": 12, "title": "Problem set 3", "notes": "", "due_date": "2026-12-16", "priority": "high", "is_done": true, "is_overdue": false, "course_id": 2, "course_code": "MATH 122"}], "courses": [{"id": 3, "code": "CI 102"}, {"id": 1, "code": "CS 171"}, {"id": 4, "code": "ENGL 102"}, {"id": 2, "code": "MATH 122"}]};</script>
+<script src="static/js/static-demo.js"></script>
+</head>
+<body>
+
+<div class="onboard">
+  <header class="onboard-top">
+    <span class="brand"><img src="static/img/mark.svg" alt=""><span class="wordmark">Course<span>Pilot</span></span></span>
+    <ol class="stepper" aria-label="Setup progress">
+      
+      <li class="done " >
+        <span class="dot"><i data-lucide="check" class="" aria-hidden="true"></i></span>About you
+      </li>
+      
+      <li class="done " >
+        <span class="dot"><i data-lucide="check" class="" aria-hidden="true"></i></span>Your courses
+      </li>
+      
+      <li class=" current" aria-current="step">
+        <span class="dot">3</span>What&#39;s due
+      </li>
+      
+    </ol>
+    <a class="link hide-sm" href="welcome-3.html">Skip setup</a>
+  </header>
+
+  <main class="onboard-main enter">
+    
+    <div class="onboard-head">
+      <div class="mono muted">Step 3 of 3</div>
+      <h1>What's coming up?</h1>
+      <p>Add a few assignments or exams from your syllabus. They show up on your dashboard and calendar, sorted by due date.</p>
+    </div>
+    <form class="card" method="post">
+      <input type="hidden" name="csrf_token" value="00042489fec33810ebc8ca5ef5da64e8">
+      <div class="onboard-table">
+        <div class="onboard-row tasks head"><span>Task</span><span>Course</span><span>Due</span></div>
+        
+        <div class="onboard-row tasks">
+          <input class="input" name="title" placeholder="Problem set 1" maxlength="200" aria-label="Task">
+          <select class="select" name="course_id" aria-label="Course">
+            <option value="">No course</option>
+            <option value="3" selected>CI 102</option><option value="1" >CS 171</option><option value="4" >ENGL 102</option><option value="2" >MATH 122</option>
+          </select>
+          <input class="input" type="date" name="due_date" aria-label="Due date">
+        </div>
+        
+        <div class="onboard-row tasks">
+          <input class="input" name="title" placeholder="Lab 2" maxlength="200" aria-label="Task">
+          <select class="select" name="course_id" aria-label="Course">
+            <option value="">No course</option>
+            <option value="3" >CI 102</option><option value="1" selected>CS 171</option><option value="4" >ENGL 102</option><option value="2" >MATH 122</option>
+          </select>
+          <input class="input" type="date" name="due_date" aria-label="Due date">
+        </div>
+        
+        <div class="onboard-row tasks">
+          <input class="input" name="title" placeholder="Midterm" maxlength="200" aria-label="Task">
+          <select class="select" name="course_id" aria-label="Course">
+            <option value="">No course</option>
+            <option value="3" >CI 102</option><option value="1" >CS 171</option><option value="4" selected>ENGL 102</option><option value="2" >MATH 122</option>
+          </select>
+          <input class="input" type="date" name="due_date" aria-label="Due date">
+        </div>
+        
+      </div>
+      <div class="onboard-actions card-pad" style="padding-top:0">
+        <a class="btn btn-ghost btn-lg" href="welcome-3.html">Skip for now</a>
+        <button class="btn btn-primary btn-lg">Go to my dashboard<i data-lucide="arrow-right" class="" aria-hidden="true"></i></button>
+      </div>
+    </form>
+    
+  </main>
+</div>
+
+<script>
+  document.querySelector("[data-add-row]")?.addEventListener("click", (e) => {
+    const rows = document.querySelectorAll(".onboard-row:not(.head)");
+    const clone = rows[rows.length - 1].cloneNode(true);
+    clone.querySelectorAll("input").forEach((i) => { i.value = i.name === "credits" ? 3 : ""; i.placeholder = ""; });
+    e.currentTarget.before(clone);
+    clone.querySelector("input").focus();
+  });
+</script>
+
+
+<div class="toasts" id="toasts" aria-live="polite">
+  
+</div>
+</body>
+</html>

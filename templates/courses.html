@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon, grade, meter with context %}
+{% block title %}Courses{% endblock %}
+
+{% block content %}
+{% set courses = g.user.courses %}
+{% set credits = courses|sum(attribute="credits") %}
+<div class="page-head">
+  <div>
+    <h1>Courses</h1>
+    <p>{% if courses %}{{ courses|length }} course{{ "s" if courses|length != 1 }} · {{ "%g"|format(credits) }} credits{% else %}Add each class you're taking this term{% endif %}</p>
+  </div>
+  <div class="actions"><button class="btn btn-primary" data-open-modal="course-modal">{{ icon("plus") }}Add course</button></div>
+</div>
+
+{% if courses %}
+<div class="course-grid enter">
+  {% for c in courses %}
+  <a class="card course-card" href="{{ url_for('course_detail', course_id=c.id) }}">
+    <div class="top">
+      <div><div class="code">{{ c.code }} · {{ "%g"|format(c.credits) }} cr</div><h3>{{ c.name }}</h3></div>
+      {{ grade(c) }}
+    </div>
+    <div class="pct">{{ c.percent|pct }}</div>
+    {{ meter(c) }}
+    <div class="foot">
+      <span>{{ c.assessments|length }} graded item{{ "s" if c.assessments|length != 1 }}</span>
+      <span>Target {{ "%g"|format(c.target) }}%</span>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card empty">
+  <h3>No courses yet</h3>
+  <p>Add a course with its credits and the grade you're aiming for. Then enter scores as you get them back and CoursePilot keeps your current grade and GPA up to date.</p>
+  <div class="actions"><button class="btn btn-primary" data-open-modal="course-modal">{{ icon("plus") }}Add course</button></div>
+</div>
+{% endif %}
+
+<div class="modal" id="course-modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="course-modal-title">
+    <h2 id="course-modal-title">New course</h2>
+    <form method="post" action="{{ url_for('courses') }}">
+      {% with c=None %}{% include "_course_form.html" %}{% endwith %}
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
+        <button class="btn btn-primary">Add course</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
