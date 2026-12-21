@@ -34,6 +34,7 @@
     <div class="nav-label">Help</div>
     <nav class="nav">
       <a href="#" data-open-assistant>{{ icon("message-circle") }}Assistant<span class="count"><span class="kbd">/</span></span></a>
+      <a href="#" data-start-tour>{{ icon("compass") }}Tour</a>
     </nav>
 
     <div class="sidebar-foot">
@@ -90,4 +91,5 @@
     <button class="btn btn-primary" aria-label="Send">{{ icon("arrow-up") }}</button>
   </form>
 </aside>
+<script src="{{ url_for('static', filename='js/tour.js') }}" defer></script>
 {% endblock %}

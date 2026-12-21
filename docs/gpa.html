@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="csrf-token" content="fc5495a8f19994e12fbd449c8fe5e000">
+  <meta name="csrf-token" content="5fea886bae2c337793d94498dd1668ee">
   <title>GPA calculator · CoursePilot</title>
   <link rel="icon" href="static/img/icon.png" type="image/png">
   <link rel="apple-touch-icon" href="static/img/icon.png">
@@ -55,6 +55,7 @@
     <div class="nav-label">Help</div>
     <nav class="nav">
       <a href="#" data-open-assistant><i data-lucide="message-circle" class="" aria-hidden="true"></i>Assistant<span class="count"><span class="kbd">/</span></span></a>
+      <a href="#" data-start-tour><i data-lucide="compass" class="" aria-hidden="true"></i>Tour</a>
     </nav>
 
     <div class="sidebar-foot">
@@ -67,7 +68,7 @@
         <i data-lucide="settings" class="" aria-hidden="true"></i>
       </a>
       <form method="post" action="/logout">
-        <input type="hidden" name="csrf_token" value="fc5495a8f19994e12fbd449c8fe5e000">
+        <input type="hidden" name="csrf_token" value="5fea886bae2c337793d94498dd1668ee">
         <button class="btn btn-ghost btn-block" style="justify-content:flex-start;margin-top:4px;padding:0 10px"><i data-lucide="log-out" class="" aria-hidden="true"></i>Sign out</button>
       </form>
     </div>
@@ -160,6 +161,7 @@
     <button class="btn btn-primary" aria-label="Send"><i data-lucide="arrow-up" class="" aria-hidden="true"></i></button>
   </form>
 </aside>
+<script src="static/js/tour.js" defer></script>
 
 
 <div class="toasts" id="toasts" aria-live="polite">

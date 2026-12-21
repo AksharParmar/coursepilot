@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="csrf-token" content="fc5495a8f19994e12fbd449c8fe5e000">
+  <meta name="csrf-token" content="5fea886bae2c337793d94498dd1668ee">
   <title>CI 102 · CoursePilot</title>
   <link rel="icon" href="static/img/icon.png" type="image/png">
   <link rel="apple-touch-icon" href="static/img/icon.png">
@@ -52,6 +52,7 @@
     <div class="nav-label">Help</div>
     <nav class="nav">
       <a href="#" data-open-assistant><i data-lucide="message-circle" class="" aria-hidden="true"></i>Assistant<span class="count"><span class="kbd">/</span></span></a>
+      <a href="#" data-start-tour><i data-lucide="compass" class="" aria-hidden="true"></i>Tour</a>
     </nav>
 
     <div class="sidebar-foot">
@@ -64,7 +65,7 @@
         <i data-lucide="settings" class="" aria-hidden="true"></i>
       </a>
       <form method="post" action="/logout">
-        <input type="hidden" name="csrf_token" value="fc5495a8f19994e12fbd449c8fe5e000">
+        <input type="hidden" name="csrf_token" value="5fea886bae2c337793d94498dd1668ee">
         <button class="btn btn-ghost btn-block" style="justify-content:flex-start;margin-top:4px;padding:0 10px"><i data-lucide="log-out" class="" aria-hidden="true"></i>Sign out</button>
       </form>
     </div>
@@ -162,7 +163,7 @@
         <td class="r num">10%</td>
         <td class="r" style="width:56px">
           <form method="post" action="/assessments/9/delete">
-            <input type="hidden" name="csrf_token" value="fc5495a8f19994e12fbd449c8fe5e000">
+            <input type="hidden" name="csrf_token" value="5fea886bae2c337793d94498dd1668ee">
             <button class="btn btn-ghost icon-btn" aria-label="Delete Personas"><i data-lucide="trash-2" class="" aria-hidden="true"></i></button>
           </form>
         </td>
@@ -176,7 +177,7 @@
         <td class="r num">15%</td>
         <td class="r" style="width:56px">
           <form method="post" action="/assessments/10/delete">
-            <input type="hidden" name="csrf_token" value="fc5495a8f19994e12fbd449c8fe5e000">
+            <input type="hidden" name="csrf_token" value="5fea886bae2c337793d94498dd1668ee">
             <button class="btn btn-ghost icon-btn" aria-label="Delete Wireframes"><i data-lucide="trash-2" class="" aria-hidden="true"></i></button>
           </form>
         </td>
@@ -190,7 +191,7 @@
         <td class="r num">15%</td>
         <td class="r" style="width:56px">
           <form method="post" action="/assessments/11/delete">
-            <input type="hidden" name="csrf_token" value="fc5495a8f19994e12fbd449c8fe5e000">
+            <input type="hidden" name="csrf_token" value="5fea886bae2c337793d94498dd1668ee">
             <button class="btn btn-ghost icon-btn" aria-label="Delete Usability test plan"><i data-lucide="trash-2" class="" aria-hidden="true"></i></button>
           </form>
         </td>
@@ -200,7 +201,7 @@
   </table>
   </div>
   <form class="quick-add" method="post" action="/courses/3/assessments">
-    <input type="hidden" name="csrf_token" value="fc5495a8f19994e12fbd449c8fe5e000">
+    <input type="hidden" name="csrf_token" value="5fea886bae2c337793d94498dd1668ee">
     <input class="input" name="name" placeholder="Item name, like Midterm" required maxlength="120" aria-label="Item name">
     <input class="input hide-sm" name="category" placeholder="Category" maxlength="60" style="flex:0 0 140px" aria-label="Category">
     <input class="input" name="score" type="number" step="any" min="0" placeholder="Score" required style="flex:0 0 96px" aria-label="Score">
@@ -238,7 +239,7 @@
     <h2 id="edit-course-title">Edit CI 102</h2>
     <form method="post" action="/courses/3">
       
-<input type="hidden" name="csrf_token" value="fc5495a8f19994e12fbd449c8fe5e000">
+<input type="hidden" name="csrf_token" value="5fea886bae2c337793d94498dd1668ee">
 <div class="form-grid">
   <label class="field"><span>Course code</span>
     <input class="input" name="code" required maxlength="20" placeholder="CS 171" value="CI 102"></label>
@@ -259,7 +260,7 @@
     </form>
     <form method="post" action="/courses/3/delete" data-confirm="Delete CI 102 and all of its grades? Linked tasks are kept"
           style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line)">
-      <input type="hidden" name="csrf_token" value="fc5495a8f19994e12fbd449c8fe5e000">
+      <input type="hidden" name="csrf_token" value="5fea886bae2c337793d94498dd1668ee">
       <button class="btn btn-danger btn-sm"><i data-lucide="trash-2" class="" aria-hidden="true"></i>Delete course</button>
     </form>
   </div>
@@ -289,6 +290,7 @@
     <button class="btn btn-primary" aria-label="Send"><i data-lucide="arrow-up" class="" aria-hidden="true"></i></button>
   </form>
 </aside>
+<script src="static/js/tour.js" defer></script>
 
 
 <div class="toasts" id="toasts" aria-live="polite">

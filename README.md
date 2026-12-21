@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="https://coursepilot-main.vercel.app"><img src="docs/screenshots/demo.gif" alt="CoursePilot in use: the dashboard, ticking off a task, asking the assistant what's due and which course needs attention, a course gradebook, the calendar in month and week view, and a GPA what-if" width="100%"></a>
+  <a href="https://coursepilot-main.vercel.app"><img src="docs/screenshots/demo.gif" alt="CoursePilot in use: the guided tour, the dashboard, ticking off a task, asking the assistant what's due and which course needs attention, a course gradebook, the calendar in month and week view, and a GPA what-if" width="100%"></a>
 </p>
 
 <p align="center"><b><a href="https://coursepilot-main.vercel.app">Try the live demo</a></b>. It opens straight into the app with a sample term, no sign-in needed</p>
@@ -35,6 +35,7 @@
 | [Tasks](#tasks) | Due dates, priorities, course tags and notes, with filters, sorting and in-place editing |
 | [Calendar](#calendar) | Month and week views, add a task by clicking a day |
 | [Assistant](#assistant) | Ask what's due, what to focus on, for a study plan or your GPA, answered from your own data |
+| [Guided tour](#guided-tour) | An animated walkthrough of the dashboard on the first visit, replayable from the sidebar |
 | [Accounts](#onboarding-demo-and-accounts) | Three-step setup, a one-click demo, profile with photo, password changes, works on phones |
 
 ## Features
@@ -93,6 +94,18 @@ The home screen for the term, laid out like a paper planner:
 - Answers from the student's own courses, grades, graded items and tasks: *"What's due this week?"*, *"Which course needs the most attention?"*, *"Make me a study plan for tomorrow"*, *"What's my GPA?"* or *"How am I doing in MATH 122?"*
 - **Demo mode** (the default) answers those questions with built-in logic in [`demo_assistant.py`](demo_assistant.py), with no API or key. The static demo runs the same logic in the browser
 - **Gemini mode** is optional: set `GOOGLE_API_KEY` and each question goes to Google Gemini (`gemini-2.5-flash`) through the `google-genai` SDK, with the student's data as context and the conversation history. If Gemini fails, the assistant falls back to demo mode
+
+### Guided tour
+| Welcome | A step |
+|---|---|
+| ![Tour welcome](docs/screenshots/tour-welcome.png) | ![Tour step](docs/screenshots/tour-step.png) |
+
+- Opens on the first visit to the dashboard, in the live demo and in the full app
+- A welcome card springs in with a small animated preview of grade bars filling to their targets
+- A spotlight glides from the term figures to grades, the agenda, the calendar, the assistant and the sidebar, and the step card follows it. The text slides in from the direction you're moving, and the step dots stretch to show where you are
+- Ends with a checkmark that draws itself. Use the arrow keys to move between steps and Esc to close. Replay it any time from **Tour** in the sidebar
+- With reduced motion turned on in the system settings, the movement is switched off
+- Lives in [`static/js/tour.js`](static/js/tour.js)
 
 ### Onboarding, demo and accounts
 | Sign in | Onboarding |
@@ -191,7 +204,7 @@ demo_assistant.py    demo-mode answers built from the student's data
 sample_data.py       the sample term, dated relative to today
 templates/           Jinja templates: layout, pages, macros, modals
 static/css/app.css   the whole design system
-static/js/           app.js (shared), dashboard, tasks, calendar, gpa, static-demo
+static/js/           app.js (shared), dashboard, tasks, calendar, gpa, tour, static-demo
 scripts/build_demo.py  builds the static demo into docs/
 tests/               pytest suite
 ```
