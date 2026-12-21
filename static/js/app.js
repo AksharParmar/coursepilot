@@ -205,7 +205,8 @@
       input.value = "";
       const pending = add("Thinking", "bot typing");
       try {
-        const { reply } = await api("/api/chat", { method: "POST", body: { message: text, history } });
+        const wait = new Promise((r) => setTimeout(r, 450)); // demo answers are instant, give them a beat
+        const [{ reply }] = await Promise.all([api("/api/chat", { method: "POST", body: { message: text, history } }), wait]);
         pending.className = "msg bot";
         pending.textContent = reply;
         history.push({ role: "user", text }, { role: "assistant", text: reply });

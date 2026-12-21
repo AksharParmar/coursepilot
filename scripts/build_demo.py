@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 os.environ["DATABASE_URL"] = "sqlite://"
 os.environ["SECRET_KEY"] = "static-demo"
-os.environ.pop("GOOGLE_API_KEY", None)
+os.environ["GOOGLE_API_KEY"] = ""
 
 from app import app  # noqa: E402
 from models import User  # noqa: E402
@@ -62,7 +62,11 @@ def main():
         user = User.query.filter_by(is_demo=True).one()
         seed = {"built": date.today().isoformat(),
                 "tasks": [t.to_dict() for t in user.tasks],
-                "courses": [{"id": c.id, "code": c.code} for c in user.courses]}
+                "gpa": user.term_gpa(),
+                "courses": [{"id": c.id, "code": c.code, "name": c.name, "credits": c.credits,
+                             "target": c.target, "percent": c.percent, "letter": c.letter,
+                             "needed": c.needed_for_target(), "weight_used": c.weight_used}
+                            for c in user.courses]}
         for route, page in ROUTES.items():
             if page not in pages and route not in ("/demo", "/", "/login", "/signup"):
                 pages[page] = client.get(route)

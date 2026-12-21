@@ -5,7 +5,7 @@ import pytest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.environ["DATABASE_URL"] = "sqlite://"  # in-memory, set before the app imports
-os.environ.pop("GOOGLE_API_KEY", None)
+os.environ["GOOGLE_API_KEY"] = ""  # set but empty, so .env can't turn Gemini on in tests
 
 from app import app as flask_app  # noqa: E402
 from models import db  # noqa: E402

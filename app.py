@@ -14,6 +14,7 @@ from sqlalchemy import inspect, text
 load_dotenv()
 
 import assistant  # noqa: E402  (reads GOOGLE_API_KEY, so it loads after .env)
+import demo_assistant  # noqa: E402
 import grading  # noqa: E402
 from models import PRIORITIES, Assessment, Course, Task, User, db, utcnow  # noqa: E402
 from sample_data import seed_sample  # noqa: E402
@@ -140,7 +141,7 @@ def fmt_relative_due(value):
 
 @app.context_processor
 def inject_globals():
-    return {"assistant_on": assistant.available(), "today": date.today(), "priorities": PRIORITIES,
+    return {"assistant_mode": "gemini" if assistant.available() else "demo", "today": date.today(), "priorities": PRIORITIES,
             "letters": grading.LETTERS, "grade_points": grading.POINTS}
 
 
@@ -542,20 +543,12 @@ def chat():
     message = (data.get("message") or "").strip()
     if not message:
         return jsonify(error="Type a question first"), 400
-    if not assistant.available():
-        return jsonify(error="The assistant is off. Add GOOGLE_API_KEY to .env and restart the app"), 503
-    try:
-        return jsonify(reply=assistant.reply(g.user, message[:2000], data.get("history") or []))
-    except Exception as exc:  # network, key or quota errors from Gemini
-        app.logger.exception("Gemini request failed")
-        detail = str(exc)
-        if any(code in detail for code in ("PERMISSION_DENIED", "API_KEY_INVALID", "401", "403")):
-            message = "Gemini rejected the API key. Create a new one at aistudio.google.com and update GOOGLE_API_KEY"
-        elif "RESOURCE_EXHAUSTED" in detail or "429" in detail:
-            message = "Gemini's rate limit was hit. Wait a minute and try again"
-        else:
-            message = "Gemini didn't answer. Check your connection and try again"
-        return jsonify(error=message), 502
+    if assistant.available():
+        try:
+            return jsonify(reply=assistant.reply(g.user, message[:2000], data.get("history") or []), mode="gemini")
+        except Exception:  # bad key, quota or network: answer in demo mode instead of failing
+            app.logger.exception("Gemini request failed, answering in demo mode")
+    return jsonify(reply=demo_assistant.reply(g.user, message), mode="demo")
 
 
 # ---------------- Errors and CLI ----------------

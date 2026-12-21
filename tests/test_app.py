@@ -73,9 +73,18 @@ def test_demo_needs_no_account(client):
     assert User.query.filter_by(is_demo=True).count() == 1
 
 
-def test_chat_reports_offline_without_key(signed_in):
-    res = signed_in.post("/api/chat", json={"message": "hi"}, headers={"X-CSRF-Token": signed_in.token})
-    assert res.status_code == 503
+def test_chat_answers_in_demo_mode_without_key(signed_in):
+    h = {"X-CSRF-Token": signed_in.token}
+    signed_in.post("/sample-data", data={"csrf_token": signed_in.token})
+    ask = lambda q: signed_in.post("/api/chat", json={"message": q}, headers=h).get_json()
+
+    due = ask("What's due this week?")
+    assert due["mode"] == "demo" and "Lab 6: Recursion" in due["reply"]
+    assert ask("Which course needs the most attention?")["reply"].startswith("Focus on this one first. MATH 122")
+    assert "9:00" in ask("Make me a study plan for tomorrow")["reply"]
+    assert "3.18" in ask("What's my GPA?")["reply"]
+    assert "96.9%" in ask("how am i doing in cs171")["reply"]
+    assert "demo mode" in ask("tell me a joke")["reply"]
 
 
 def test_every_page_renders(signed_in):

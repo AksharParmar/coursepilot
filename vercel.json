@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "echo 'No install: deploying the static demo in docs/'",
+  "buildCommand": "echo 'No build: run python scripts/build_demo.py locally and commit docs/'",
+  "outputDirectory": "docs"
+}

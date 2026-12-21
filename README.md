@@ -6,11 +6,11 @@
 
 <p align="center">
   A term planner for university students that keeps grades, deadlines and GPA in one place.<br>
-  Flask · SQLite · vanilla JS · Gemini
+  Flask · SQLite · vanilla JS
 </p>
 
 <p align="center">
-  <a href="https://aksharparmar.github.io/coursepilot-main/"><b>Open the live demo</b></a> ·
+  <a href="https://coursepilot-main.vercel.app"><b>Open the live demo</b></a> ·
   <a href="#run-it-locally">Run it locally</a> ·
   <a href="#features">Features</a> ·
   <a href="#how-grades-are-calculated">Grade math</a>
@@ -20,7 +20,7 @@
 
 ## Try it
 
-- **Live demo, no account:** [aksharparmar.github.io/coursepilot-main](https://aksharparmar.github.io/coursepilot-main/) is a static build of the app with a sample term. You can add, edit, complete and delete tasks there and they're saved in your browser. Grades, courses and the assistant need the Flask server.
+- **Live demo, no account:** [coursepilot-main.vercel.app](https://coursepilot-main.vercel.app) is a static build of the app with a sample term (mirrored on [GitHub Pages](https://aksharparmar.github.io/coursepilot-main/)). Tasks can be added, edited, completed and deleted, and they're saved in your browser. The assistant answers questions about the sample term. Saving courses and grades needs the Flask server.
 - **Full app:** run it locally (about a minute, see below) and open `/demo`. Every visitor to `/demo` gets their own private copy of the sample term with everything working.
 
 ## Features
@@ -74,9 +74,9 @@ The home screen for the term, laid out like a planner:
 ![Assistant](docs/screenshots/assistant.png)
 
 - A side panel available on every page. Open it with the **/** key or the *Ask the assistant* button
-- Powered by **Google Gemini** (`gemini-2.5-flash` by default) through the official `google-genai` SDK
-- Each request includes the student's courses, current grades, graded items and open tasks, so it can answer *"What's due this week?"*, *"Which course needs the most attention?"* or *"Make me a study plan for tomorrow"* about their own term
-- Keeps the conversation history. Without an API key it shows itself as offline and the rest of the app works normally
+- Answers from the student's own courses, grades, graded items and tasks: *"What's due this week?"*, *"Which course needs the most attention?"*, *"Make me a study plan for tomorrow"*, *"What's my GPA?"* or *"How am I doing in MATH 122?"*
+- **Demo mode** (the default) answers those questions with built-in logic in [`demo_assistant.py`](demo_assistant.py), with no API or key. The static demo runs the same logic in the browser
+- **Gemini mode** is optional: set `GOOGLE_API_KEY` and each question goes to Google Gemini (`gemini-2.5-flash`) through the `google-genai` SDK, with the student's data as context and the conversation history. If Gemini fails, the assistant falls back to demo mode
 
 ### Onboarding, demo and accounts
 | Sign in | Onboarding |
@@ -120,7 +120,7 @@ cd coursepilot-main
 python3 -m venv venv
 source venv/bin/activate            # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env                # add GOOGLE_API_KEY to turn on the assistant
+cp .env.example .env                # optional settings
 flask --app app run
 ```
 
@@ -134,7 +134,7 @@ Open <http://localhost:5000>. From there you can:
 
 | Variable | What it does | Default |
 |---|---|---|
-| `GOOGLE_API_KEY` | Turns on the assistant. Get a key at [aistudio.google.com](https://aistudio.google.com/apikey) | off |
+| `GOOGLE_API_KEY` | Optional. Switches the assistant from demo mode to Gemini | demo mode |
 | `GEMINI_MODEL` | Gemini model for the assistant | `gemini-2.5-flash` |
 | `SECRET_KEY` | Signs session cookies. Set it so sign-ins survive restarts | random per run |
 | `DATABASE_URL` | Any SQLAlchemy URL | `sqlite:///coursepilot.db` in `instance/` |
@@ -146,13 +146,23 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-The tests cover the grade and GPA math, sign-up and onboarding, CSRF protection, task CRUD scoped to each user, the gradebook flow, the demo, and that every page renders.
+The tests cover the grade and GPA math, sign-up and onboarding, CSRF protection, task CRUD scoped to each user, the gradebook flow, the demo, the demo-mode assistant, and that every page renders.
 
-## The static demo
+## The static demo and hosting
 
-`python scripts/build_demo.py` renders every page of a demo account into `docs/` as plain HTML. [`static/js/static-demo.js`](static/js/static-demo.js) stands in for the server in the browser: it stores tasks in `localStorage`, shifts the sample dates so the term always sits around today, and explains anything that needs the server instead of failing. GitHub Pages serves `docs/` from the `main` branch.
+`python scripts/build_demo.py` renders every page of a demo account into `docs/` as plain HTML. [`static/js/static-demo.js`](static/js/static-demo.js) stands in for the server in the browser: it stores tasks in `localStorage`, shifts the sample dates so the term always sits around today, answers assistant questions with the demo-mode logic, and explains anything that needs the server instead of failing.
 
-Rebuild and commit `docs/` after changing templates or styles.
+- **Vercel:** [`vercel.json`](vercel.json) and [`.vercelignore`](.vercelignore) deploy only `docs/` as a static site, so there's no Python build. Run `vercel deploy --prod` or import the repo in the Vercel dashboard
+- **GitHub Pages** serves the same `docs/` folder from the `main` branch
+- **From another site**, link to the demo or redirect a path to it. In a Next.js site:
+  ```js
+  // next.config.mjs
+  async redirects() {
+    return [{ source: "/coursepilot", destination: "https://coursepilot-main.vercel.app", permanent: false }];
+  }
+  ```
+
+Rebuild and commit `docs/` after changing templates or styles. The full Flask app needs a host with a persistent database: set `DATABASE_URL` to a hosted Postgres and add a Postgres driver to `requirements.txt`.
 
 ## Project structure
 
@@ -160,7 +170,8 @@ Rebuild and commit `docs/` after changing templates or styles.
 app.py               routes, auth, CSRF, JSON API, onboarding, demo, CLI
 models.py            User, Course, Assessment, Task (SQLAlchemy)
 grading.py           letter scale, course percent, needed-on-remaining, GPA
-assistant.py         Gemini client and the student context it sends
+assistant.py         optional Gemini client and the student context it sends
+demo_assistant.py    demo-mode answers built from the student's data
 sample_data.py       the sample term, dated relative to today
 templates/           Jinja templates: layout, pages, macros, modals
 static/css/app.css   the whole design system
@@ -179,7 +190,7 @@ All write requests need the `X-CSRF-Token` header (the token is in a `<meta name
 | `POST` | `/api/tasks` | Create a task: `title`, `due_date`, `priority`, `course_id`, `notes` |
 | `PATCH` | `/api/tasks/<id>` | Update any of those fields or `is_done` |
 | `DELETE` | `/api/tasks/<id>` | Delete a task |
-| `POST` | `/api/chat` | Ask the assistant: `message`, optional `history` |
+| `POST` | `/api/chat` | Ask the assistant: `message`, optional `history`. Returns `reply` and `mode` (`demo` or `gemini`) |
 
 Courses, graded items and the profile use plain HTML forms with redirects, so they work without JavaScript.
 

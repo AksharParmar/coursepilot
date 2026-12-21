@@ -70,27 +70,24 @@
   </div>
 </div>
 
-<aside class="drawer" id="assistant" aria-label="CoursePilot Assistant" data-on="{{ 'true' if assistant_on else 'false' }}">
+<aside class="drawer" id="assistant" aria-label="CoursePilot Assistant">
   <div class="drawer-head">
     <h2>Assistant</h2>
-    <span class="status {{ '' if assistant_on else 'off' }}">{{ "Knows your courses and tasks" if assistant_on else "Offline" }}</span>
+    <span class="status">{{ "Gemini · knows your courses and tasks" if assistant_mode == "gemini" else "Demo mode · answers from your data" }}</span>
     <button class="btn btn-ghost icon-btn" data-close-assistant aria-label="Close assistant">{{ icon("x", "icon-18") }}</button>
   </div>
   <div class="chat-log" id="chat-log">
     <div class="suggestions" id="suggestions">
-      {% if assistant_on %}
-      <p>Ask about your term. The assistant sees your courses, grades and open tasks.</p>
+      <p>Ask about your term. The assistant reads your courses, grades and open tasks.</p>
       <button type="button">What's due this week?</button>
       <button type="button">Which course needs the most attention?</button>
       <button type="button">Make me a study plan for tomorrow</button>
-      {% else %}
-      <p>The assistant needs a Gemini API key. Add <span class="mono">GOOGLE_API_KEY</span> to <span class="mono">.env</span> and restart the app.</p>
-      {% endif %}
+      <button type="button">What's my GPA?</button>
     </div>
   </div>
   <form class="chat-form" id="chat-form">
-    <input class="input" id="chat-input" placeholder="Ask about your courses" autocomplete="off" {{ 'disabled' if not assistant_on }}>
-    <button class="btn btn-primary" aria-label="Send" {{ 'disabled' if not assistant_on }}>{{ icon("arrow-up") }}</button>
+    <input class="input" id="chat-input" placeholder="Ask about your courses" autocomplete="off">
+    <button class="btn btn-primary" aria-label="Send">{{ icon("arrow-up") }}</button>
   </form>
 </aside>
 {% endblock %}
