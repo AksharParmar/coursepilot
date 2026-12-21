@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="csrf-token" content="8177ed58ca81c94ddd396eb2e4570b21">
+  <meta name="csrf-token" content="f1101a60f7b175a401feff18f7fbd23c">
   <title>Profile · CoursePilot</title>
-  <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="static/img/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="static/img/icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -20,7 +21,7 @@
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
-    <a class="brand" href="index.html"><img src="static/img/mark.svg" alt=""><span class="wordmark">Course<span>Pilot</span></span></a>
+    <a class="brand" href="index.html"><img src="static/img/logo.png" alt="CoursePilot"></a>
 
     <div class="nav-label">Plan</div>
     <nav class="nav"><a href="index.html" >
@@ -63,7 +64,7 @@
         <i data-lucide="settings" class="" aria-hidden="true"></i>
       </a>
       <form method="post" action="/logout">
-        <input type="hidden" name="csrf_token" value="8177ed58ca81c94ddd396eb2e4570b21">
+        <input type="hidden" name="csrf_token" value="f1101a60f7b175a401feff18f7fbd23c">
         <button class="btn btn-ghost btn-block" style="justify-content:flex-start;margin-top:4px;padding:0 10px"><i data-lucide="log-out" class="" aria-hidden="true"></i>Sign out</button>
       </form>
     </div>
@@ -85,14 +86,14 @@
       
 
 <div class="page-head">
-  <div><h1>Profile</h1><p>demo-15ba5abc1ea4@demo.coursepilot.app</p></div>
+  <div><h1>Profile</h1><p>demo-7faf53e0c321@demo.coursepilot.app</p></div>
 </div>
 
 <div class="profile-grid">
   <section class="card">
     <div class="card-head"><h2>About you</h2></div>
     <form class="card-pad" method="post" enctype="multipart/form-data">
-      <input type="hidden" name="csrf_token" value="8177ed58ca81c94ddd396eb2e4570b21">
+      <input type="hidden" name="csrf_token" value="f1101a60f7b175a401feff18f7fbd23c">
       <div class="avatar-row">
         <span class="avatar lg" aria-hidden="true">JL</span>
         <label class="btn btn-secondary btn-sm"><i data-lucide="upload" class="" aria-hidden="true"></i>Upload photo
@@ -114,7 +115,7 @@
   <section class="card">
     <div class="card-head"><h2>Password</h2></div>
     <form class="card-pad" method="post" action="/profile/password">
-      <input type="hidden" name="csrf_token" value="8177ed58ca81c94ddd396eb2e4570b21">
+      <input type="hidden" name="csrf_token" value="f1101a60f7b175a401feff18f7fbd23c">
       <div class="form-grid">
         <label class="field full"><span>Current password</span><input class="input" type="password" name="current" required autocomplete="current-password"></label>
         <label class="field full"><span>New password</span><input class="input" type="password" name="new" required minlength="8" autocomplete="new-password">

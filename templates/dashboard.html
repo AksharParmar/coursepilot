@@ -1,19 +1,24 @@
 {% extends "base.html" %}
-{% from "_macros.html" import icon, grade, meter, due_class with context %}
+{% from "_macros.html" import icon, grade, meter with context %}
 {% block title %}Dashboard{% endblock %}
 
 {% block content %}
 {% set user = g.user %}
-<div class="page-head">
+{% set has_data = user.courses or user.tasks %}
+<header class="term-head">
   <div>
+    <p class="term-date" id="dash-date">{{ today.strftime("%A, %B %-d") }}</p>
     <h1>{{ user.term or "This term" }}</h1>
-    <p id="dash-date">{{ today.strftime("%A, %B %-d") }}{% if stats.this_week %} · {{ stats.this_week }} due in the next 7 days{% endif %}</p>
   </div>
-  <div class="actions">
-    <a class="btn btn-secondary" href="{{ url_for('courses') }}">{{ icon("plus") }}Add course</a>
-    <button class="btn btn-primary" data-new-task>{{ icon("plus") }}New task</button>
-  </div>
-</div>
+  {% if has_data %}
+  <dl class="term-figures">
+    <div><dt>Estimated GPA</dt><dd>{{ "%.2f"|format(stats.gpa) if stats.gpa is not none else "—" }}</dd></div>
+    <div><dt>Open tasks</dt><dd data-stat="open">{{ stats.open }}</dd></div>
+    <div><dt>Due this week</dt><dd data-stat="week">{{ stats.this_week }}</dd></div>
+    <div class="{{ 'bad' if stats.overdue }}" data-stat-wrap="overdue"><dt>Overdue</dt><dd data-stat="overdue">{{ stats.overdue }}</dd></div>
+  </dl>
+  {% endif %}
+</header>
 
 {% if not user.courses and not user.tasks %}
 <div class="card empty">
@@ -48,34 +53,11 @@
 </section>
 {% endif %}
 
-<section class="stats enter">
-  <div class="card stat">
-    <div class="stat-label">Estimated GPA</div>
-    <div class="stat-value">{{ "%.2f"|format(stats.gpa) if stats.gpa is not none else "—" }}<small>/ 4.0</small></div>
-    <div class="stat-note">{% if stats.graded_courses %}From current grades in {{ stats.graded_courses }} course{{ "s" if stats.graded_courses != 1 }}{% else %}Add grades to a course to see it{% endif %}</div>
-  </div>
-  <div class="card stat">
-    <div class="stat-label">Open tasks</div>
-    <div class="stat-value" data-stat="open">{{ stats.open }}</div>
-    <div class="stat-note">{{ stats.done }} completed this term</div>
-  </div>
-  <div class="card stat">
-    <div class="stat-label">Due in 7 days</div>
-    <div class="stat-value" data-stat="week">{{ stats.this_week }}</div>
-    <div class="stat-note">{% if upcoming and not upcoming[0].is_overdue %}Next: {{ upcoming[0].title }}, {{ upcoming[0].due_date|relative_due|lower }}{% else %}{% set nxt = upcoming|rejectattr("is_overdue")|first %}{% if nxt %}Next: {{ nxt.title }}, {{ nxt.due_date|relative_due|lower }}{% else %}Nothing scheduled{% endif %}{% endif %}</div>
-  </div>
-  <div class="card stat">
-    <div class="stat-label">Overdue</div>
-    <div class="stat-value" data-stat="overdue">{{ stats.overdue }}</div>
-    <div class="stat-note {{ 'bad' if stats.overdue }}">{{ "Past their due date and still open" if stats.overdue else "You're caught up" }}</div>
-  </div>
-</section>
-
 <div class="dash-grid">
   <div class="dash-col">
     <section class="card">
       <div class="card-head">
-        <div><h2>Course standing</h2><div class="sub">Current grade against your target, marked by the tick</div></div>
+        <h2>Grades</h2>
         <a class="link" href="{{ url_for('courses') }}">All courses</a>
       </div>
       {% if user.courses %}
@@ -97,26 +79,10 @@
 
     <section class="card">
       <div class="card-head">
-        <div><h2>Up next</h2><div class="sub">Open tasks due in the next two weeks</div></div>
-        <a class="link" href="{{ url_for('tasks') }}">All tasks</a>
+        <h2>Coming up</h2>
+        <button class="btn btn-ghost btn-sm" data-new-task>{{ icon("plus") }}New task</button>
       </div>
-      <ul class="rows" id="upcoming">
-        {% for t in upcoming %}
-        <li class="row" data-id="{{ t.id }}">
-          <button class="tick" data-act="toggle" aria-label="Mark as done">{{ icon("check") }}</button>
-          <div class="row-main">
-            <div class="row-title">{{ t.title }}</div>
-            <div class="row-sub">
-              {% if t.course %}<span class="course-tag">{{ t.course.code }}</span>{% endif %}
-              <span class="prio {{ t.priority }}">{{ t.priority|capitalize }}</span>
-            </div>
-          </div>
-          <div class="row-end"><span class="due {{ due_class(t) }}" {% if t.due_date %}data-due="{{ t.due_date.isoformat() }}"{% endif %}>{{ t.due_date|relative_due }}</span></div>
-        </li>
-        {% else %}
-        <li class="empty-sm">Nothing due in the next two weeks</li>
-        {% endfor %}
-      </ul>
+      <div class="agenda" id="agenda"></div>
       <form class="quick-add" id="quick-add">
         <input class="input" name="title" placeholder="Add a task" required maxlength="200" aria-label="Task title">
         <input class="input" type="date" name="due_date" aria-label="Due date">

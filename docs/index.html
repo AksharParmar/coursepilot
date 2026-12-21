@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="csrf-token" content="8177ed58ca81c94ddd396eb2e4570b21">
+  <meta name="csrf-token" content="f1101a60f7b175a401feff18f7fbd23c">
   <title>Dashboard · CoursePilot</title>
-  <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="static/img/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="static/img/icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -23,7 +24,7 @@
 
 <div class="shell">
   <aside class="sidebar" id="sidebar">
-    <a class="brand" href="index.html"><img src="static/img/mark.svg" alt=""><span class="wordmark">Course<span>Pilot</span></span></a>
+    <a class="brand" href="index.html"><img src="static/img/logo.png" alt="CoursePilot"></a>
 
     <div class="nav-label">Plan</div>
     <nav class="nav"><a href="index.html" aria-current="page">
@@ -66,7 +67,7 @@
         <i data-lucide="settings" class="" aria-hidden="true"></i>
       </a>
       <form method="post" action="/logout">
-        <input type="hidden" name="csrf_token" value="8177ed58ca81c94ddd396eb2e4570b21">
+        <input type="hidden" name="csrf_token" value="f1101a60f7b175a401feff18f7fbd23c">
         <button class="btn btn-ghost btn-block" style="justify-content:flex-start;margin-top:4px;padding:0 10px"><i data-lucide="log-out" class="" aria-hidden="true"></i>Sign out</button>
       </form>
     </div>
@@ -87,49 +88,31 @@
     <main class="content">
       
 
-<div class="page-head">
+
+<header class="term-head">
   <div>
+    <p class="term-date" id="dash-date">Monday, December 21</p>
     <h1>Fall 2026</h1>
-    <p id="dash-date">Monday, December 21 · 6 due in the next 7 days</p>
   </div>
-  <div class="actions">
-    <a class="btn btn-secondary" href="courses.html"><i data-lucide="plus" class="" aria-hidden="true"></i>Add course</a>
-    <button class="btn btn-primary" data-new-task><i data-lucide="plus" class="" aria-hidden="true"></i>New task</button>
-  </div>
-</div>
+  
+  <dl class="term-figures">
+    <div><dt>Estimated GPA</dt><dd>3.18</dd></div>
+    <div><dt>Open tasks</dt><dd data-stat="open">10</dd></div>
+    <div><dt>Due this week</dt><dd data-stat="week">6</dd></div>
+    <div class="bad" data-stat-wrap="overdue"><dt>Overdue</dt><dd data-stat="overdue">1</dd></div>
+  </dl>
+  
+</header>
 
 
 
 
-
-<section class="stats enter">
-  <div class="card stat">
-    <div class="stat-label">Estimated GPA</div>
-    <div class="stat-value">3.18<small>/ 4.0</small></div>
-    <div class="stat-note">From current grades in 4 courses</div>
-  </div>
-  <div class="card stat">
-    <div class="stat-label">Open tasks</div>
-    <div class="stat-value" data-stat="open">10</div>
-    <div class="stat-note">2 completed this term</div>
-  </div>
-  <div class="card stat">
-    <div class="stat-label">Due in 7 days</div>
-    <div class="stat-value" data-stat="week">6</div>
-    <div class="stat-note">Next: Lab 6: Recursion, tomorrow</div>
-  </div>
-  <div class="card stat">
-    <div class="stat-label">Overdue</div>
-    <div class="stat-value" data-stat="overdue">1</div>
-    <div class="stat-note bad">Past their due date and still open</div>
-  </div>
-</section>
 
 <div class="dash-grid">
   <div class="dash-col">
     <section class="card">
       <div class="card-head">
-        <div><h2>Course standing</h2><div class="sub">Current grade against your target, marked by the tick</div></div>
+        <h2>Grades</h2>
         <a class="link" href="courses.html">All courses</a>
       </div>
       
@@ -209,108 +192,10 @@
 
     <section class="card">
       <div class="card-head">
-        <div><h2>Up next</h2><div class="sub">Open tasks due in the next two weeks</div></div>
-        <a class="link" href="tasks.html">All tasks</a>
+        <h2>Coming up</h2>
+        <button class="btn btn-ghost btn-sm" data-new-task><i data-lucide="plus" class="" aria-hidden="true"></i>New task</button>
       </div>
-      <ul class="rows" id="upcoming">
-        
-        <li class="row" data-id="10">
-          <button class="tick" data-act="toggle" aria-label="Mark as done"><i data-lucide="check" class="" aria-hidden="true"></i></button>
-          <div class="row-main">
-            <div class="row-title">Usability test sessions</div>
-            <div class="row-sub">
-              <span class="course-tag">CI 102</span>
-              <span class="prio high">High</span>
-            </div>
-          </div>
-          <div class="row-end"><span class="due late" data-due="2026-12-20">Yesterday</span></div>
-        </li>
-        
-        <li class="row" data-id="1">
-          <button class="tick" data-act="toggle" aria-label="Mark as done"><i data-lucide="check" class="" aria-hidden="true"></i></button>
-          <div class="row-main">
-            <div class="row-title">Lab 6: Recursion</div>
-            <div class="row-sub">
-              <span class="course-tag">CS 171</span>
-              <span class="prio high">High</span>
-            </div>
-          </div>
-          <div class="row-end"><span class="due soon" data-due="2026-12-22">Tomorrow</span></div>
-        </li>
-        
-        <li class="row" data-id="2">
-          <button class="tick" data-act="toggle" aria-label="Mark as done"><i data-lucide="check" class="" aria-hidden="true"></i></button>
-          <div class="row-main">
-            <div class="row-title">Problem set 4</div>
-            <div class="row-sub">
-              <span class="course-tag">MATH 122</span>
-              <span class="prio high">High</span>
-            </div>
-          </div>
-          <div class="row-end"><span class="due soon" data-due="2026-12-23">Wednesday</span></div>
-        </li>
-        
-        <li class="row" data-id="3">
-          <button class="tick" data-act="toggle" aria-label="Mark as done"><i data-lucide="check" class="" aria-hidden="true"></i></button>
-          <div class="row-main">
-            <div class="row-title">Read chapter 9 and annotate</div>
-            <div class="row-sub">
-              <span class="course-tag">ENGL 102</span>
-              <span class="prio medium">Medium</span>
-            </div>
-          </div>
-          <div class="row-end"><span class="due " data-due="2026-12-24">Thursday</span></div>
-        </li>
-        
-        <li class="row" data-id="4">
-          <button class="tick" data-act="toggle" aria-label="Mark as done"><i data-lucide="check" class="" aria-hidden="true"></i></button>
-          <div class="row-main">
-            <div class="row-title">Prototype review with team</div>
-            <div class="row-sub">
-              <span class="course-tag">CI 102</span>
-              <span class="prio medium">Medium</span>
-            </div>
-          </div>
-          <div class="row-end"><span class="due " data-due="2026-12-25">Friday</span></div>
-        </li>
-        
-        <li class="row" data-id="5">
-          <button class="tick" data-act="toggle" aria-label="Mark as done"><i data-lucide="check" class="" aria-hidden="true"></i></button>
-          <div class="row-main">
-            <div class="row-title">Office hours: ask about series convergence</div>
-            <div class="row-sub">
-              <span class="course-tag">MATH 122</span>
-              <span class="prio low">Low</span>
-            </div>
-          </div>
-          <div class="row-end"><span class="due " data-due="2026-12-26">Saturday</span></div>
-        </li>
-        
-        <li class="row" data-id="9">
-          <button class="tick" data-act="toggle" aria-label="Mark as done"><i data-lucide="check" class="" aria-hidden="true"></i></button>
-          <div class="row-main">
-            <div class="row-title">Book advising appointment</div>
-            <div class="row-sub">
-              
-              <span class="prio low">Low</span>
-            </div>
-          </div>
-          <div class="row-end"><span class="due " data-due="2026-12-27">Sunday</span></div>
-        </li>
-        
-        <li class="row" data-id="6">
-          <button class="tick" data-act="toggle" aria-label="Mark as done"><i data-lucide="check" class="" aria-hidden="true"></i></button>
-          <div class="row-main">
-            <div class="row-title">Homework 5</div>
-            <div class="row-sub">
-              <span class="course-tag">CS 171</span>
-              <span class="prio medium">Medium</span>
-            </div>
-          </div>
-          <div class="row-end"><span class="due " data-due="2026-12-29">Dec 29</span></div>
-        </li>
-        
-      </ul>
+      <div class="agenda" id="agenda"></div>
       <form class="quick-add" id="quick-add">
         <input class="input" name="title" placeholder="Add a task" required maxlength="200" aria-label="Task title">
         <input class="input" type="date" name="due_date" aria-label="Due date">

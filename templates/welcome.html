@@ -7,7 +7,7 @@
 {% block body %}
 <div class="onboard">
   <header class="onboard-top">
-    <span class="brand"><img src="{{ url_for('static', filename='img/mark.svg') }}" alt=""><span class="wordmark">Course<span>Pilot</span></span></span>
+    <span class="brand"><img src="{{ url_for('static', filename='img/logo.png') }}" alt="CoursePilot"></span>
     <ol class="stepper" aria-label="Setup progress">
       {% for s in steps %}
       <li class="{{ 'done' if loop.index < step }} {{ 'current' if loop.index == step }}" {% if loop.index == step %}aria-current="step"{% endif %}>

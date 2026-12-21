@@ -2,7 +2,7 @@
 {% block body %}
 <div class="auth">
   <div class="auth-form">
-    <a class="brand" href="{{ url_for('index') }}"><img src="{{ url_for('static', filename='img/mark.svg') }}" alt=""><span class="wordmark">Course<span>Pilot</span></span></a>
+    <a class="brand" href="{{ url_for('index') }}"><img src="{{ url_for('static', filename='img/logo.png') }}" alt="CoursePilot"></a>
     <div class="auth-inner">
       {% block form %}{% endblock %}
     </div>
@@ -16,7 +16,7 @@
       <p>Enter scores as they come back and see exactly where each course stands against the grade you're aiming for.</p>
       <div class="preview">
         <div class="card">
-          <div class="card-head"><h2>Course standing</h2><span class="sub">Fall 2026</span></div>
+          <div class="card-head"><h2>Grades</h2><span class="sub">Fall 2026</span></div>
           <ul class="standing">
             {% for code, name, pct, letter, target, on in [
               ("CS 171", "Computer Programming I", 88.4, "B+", 93, false),

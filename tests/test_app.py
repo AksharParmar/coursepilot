@@ -69,7 +69,7 @@ def test_demo_needs_no_account(client):
     res = client.get("/demo")
     assert res.headers["Location"].endswith("/dashboard")
     page = client.get("/dashboard").data
-    assert b"Demo account" in page and b"Course standing" in page
+    assert b"Demo account" in page and b"Coming up" in page
     assert User.query.filter_by(is_demo=True).count() == 1
 
 

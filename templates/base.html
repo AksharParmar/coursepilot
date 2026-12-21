@@ -23,7 +23,7 @@
 {% block body %}
 <div class="shell">
   <aside class="sidebar" id="sidebar">
-    <a class="brand" href="{{ url_for('dashboard') }}"><img src="{{ url_for('static', filename='img/mark.svg') }}" alt=""><span class="wordmark">Course<span>Pilot</span></span></a>
+    <a class="brand" href="{{ url_for('dashboard') }}"><img src="{{ url_for('static', filename='img/logo.png') }}" alt="CoursePilot"></a>
 
     <div class="nav-label">Plan</div>
     <nav class="nav">{% for e, l, i in nav_plan %}{{ nav_link(e, l, i) }}{% endfor %}</nav>

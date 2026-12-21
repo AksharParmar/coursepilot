@@ -1,8 +1,6 @@
-<p align="center">
-  <img src="static/img/mark.svg" width="64" alt="CoursePilot logo">
-</p>
-
-<h1 align="center">CoursePilot</h1>
+<h1 align="center">
+  <img src="static/img/logo.png" width="360" alt="CoursePilot">
+</h1>
 
 <p align="center">
   A term planner for university students that keeps grades, deadlines and GPA in one place.<br>
@@ -204,7 +202,7 @@ The interface was rebuilt from a set of separate pages, each with its own styles
 - a 4px spacing grid and one easing curve
 - a letter-grade badge used wherever a grade appears
 
-The logo is a flat heading arrow, for the *pilot* in the name, in [`static/img/mark.svg`](static/img/mark.svg).
+The original CoursePilot wordmark is kept as the logo ([`static/img/logo.png`](static/img/logo.png)), and its teal *C* is the app icon.
 
 <details>
 <summary>Before the redesign</summary>
