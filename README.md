@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://coursepilot-main.vercel.app"><b>Open the live demo</b></a> ·
+  <a href="https://coursepilot-app.vercel.app"><b>Open the live demo</b></a> ·
   <a href="#run-it-locally">Run it locally</a> ·
   <a href="#features">Features</a> ·
   <a href="#how-grades-are-calculated">Grade math</a>
@@ -18,17 +18,29 @@
 
 ## Try it
 
-- **Live demo, no account:** [coursepilot-main.vercel.app](https://coursepilot-main.vercel.app) is a static build of the app with a sample term (mirrored on [GitHub Pages](https://aksharparmar.github.io/coursepilot-main/)). Tasks can be added, edited, completed and deleted, and they're saved in your browser. The assistant answers questions about the sample term. Saving courses and grades needs the Flask server.
+- **Live demo, no account:** [coursepilot-app.vercel.app](https://coursepilot-app.vercel.app) is a static build of the app with a sample term (mirrored on [GitHub Pages](https://aksharparmar.github.io/coursepilot/)). Tasks can be added, edited, completed and deleted, and they're saved in your browser. The assistant answers questions about the sample term. Saving courses and grades needs the Flask server.
 - **Full app:** run it locally (about a minute, see below) and open `/demo`. Every visitor to `/demo` gets their own private copy of the sample term with everything working.
+
+## At a glance
+
+| Area | What you can do |
+|---|---|
+| [Dashboard](#dashboard) | See GPA, open, due-this-week and overdue counts, grades against targets, a day-by-day agenda and a month calendar |
+| [Courses and gradebook](#courses-and-gradebook) | Add courses with credits and a target, enter weighted or points-based scores, see the score you need on the rest of the term |
+| [GPA calculator](#gpa-calculator) | Start from your current letters, try what-if grades, add earlier terms for a cumulative GPA |
+| [Tasks](#tasks) | Due dates, priorities, course tags and notes, with filters, sorting and in-place editing |
+| [Calendar](#calendar) | Month and week views, add a task by clicking a day |
+| [Assistant](#assistant) | Ask what's due, what to focus on, for a study plan or your GPA, answered from your own data |
+| [Accounts](#onboarding-demo-and-accounts) | Three-step setup, a one-click demo, profile with photo, password changes, works on phones |
 
 ## Features
 
 ### Dashboard
-The home screen for the term, laid out like a planner:
+The home screen for the term, laid out like a paper planner:
 
-- **Stat row:** estimated term GPA, open tasks, what's due in the next 7 days (and the next item), and anything overdue
-- **Course standing:** every course's current grade as a bar against the target you set, with the letter grade. Courses at or above target turn teal
-- **Up next:** open tasks due in the next two weeks, with priority and course. Tick one off right there, or add a task with the quick-add row
+- **Term header:** the term name and today's date, with four figures beside them: estimated GPA, open tasks, due this week, and overdue (red when anything is late). The figures update as you tick tasks off
+- **Grades:** every course's current grade as a bar against the target you set, with the letter grade and how far off target it is. Courses at or above target turn teal. Click one for its gradebook
+- **Coming up:** an agenda of the next two weeks grouped by day, each day with a date block, and overdue work pinned at the top. Complete, edit or delete tasks in place, or add one with the quick-add row
 - **Month calendar:** a dot on each day with something due. Click a day to see its tasks or add one
 - **Getting-started checklist** for new accounts: set your term, add a course, enter a grade, add a task. It disappears once it's done or dismissed
 
@@ -113,8 +125,8 @@ The grade math lives in [`grading.py`](grading.py), separate from Flask so it ca
 You need Python 3.10 or newer.
 
 ```bash
-git clone https://github.com/AksharParmar/coursepilot-main.git
-cd coursepilot-main
+git clone https://github.com/AksharParmar/coursepilot.git
+cd coursepilot
 python3 -m venv venv
 source venv/bin/activate            # Windows: venv\Scripts\activate
 pip install -r requirements.txt
@@ -156,7 +168,7 @@ The tests cover the grade and GPA math, sign-up and onboarding, CSRF protection,
   ```js
   // next.config.mjs
   async redirects() {
-    return [{ source: "/coursepilot", destination: "https://coursepilot-main.vercel.app", permanent: false }];
+    return [{ source: "/coursepilot", destination: "https://coursepilot-app.vercel.app", permanent: false }];
   }
   ```
 

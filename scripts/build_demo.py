@@ -22,7 +22,7 @@ from app import app  # noqa: E402
 from models import User  # noqa: E402
 
 OUT = os.path.join(ROOT, "docs")
-REPO = "https://github.com/AksharParmar/coursepilot-main"
+REPO = "https://github.com/AksharParmar/coursepilot"
 ROUTES = {"/dashboard": "index.html", "/demo": "index.html", "/": "index.html", "/tasks": "tasks.html",
           "/calendar": "calendar.html", "/courses": "courses.html", "/gpa": "gpa.html",
           "/profile": "profile.html", "/login": "login.html", "/signup": "signup.html",
